@@ -124,6 +124,13 @@ executa para não regredir — cada um vira um `--pending` no ready.
   tree compartilhada (o `git add -A` do `guia:ready`/`guia:finish` pode arrastar
   mudanças de outra frente concorrente): nunca passe um `--file` que não reflita
   o diff real do commit.
+- **Correção de defeito traz o teste de regressão com antes/depois:** o teste
+  que reproduz o bug, dizendo que **falhou antes** da correção (e por quê) e
+  **passa depois**. Sem ele, "corrigido" é promessa. Quando o teste é
+  impossível (glitch visual, timing de hardware), diga isso e descreva a
+  checagem manual que o substitui. Portão ou regra nova, que não tem "antes"
+  para falhar, se prova por mutação: introduza a violação, veja o portão
+  barrar, reverta.
 - **Manual (o usuário confere em uso real):** passos numerados com **resultado
   observável** — abrir a tela X, fazer a ação Y, ver Z aparecer. É o que o `ready` chama de `--pending`.
 - **Não-regressão em PROD:** obrigatória quando a mudança tira algo do lugar —
