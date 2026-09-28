@@ -1,0 +1,62 @@
+# Release template — fires only on semver tags (git push origin vX.Y.Z).
+# Implements the build-once-reuse pattern: compile the binary once per arch,
+# then every downstream format reuses the artifacts (see references/empacotamento.md).
+# Enable only the packaging jobs the project actually needs.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to create the GitHub release
+
+jobs:
+  validate-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches manifest version
+        run: |
+          echo "TODO: assert that the git tag (${GITHUB_REF_NAME}) equals the version in"
+          echo "Cargo.toml / package.json / *.csproj / pyproject.toml before releasing."
+
+  build:
+    needs: validate-version
+    strategy:
+      matrix:
+        target: [linux-x86_64, linux-aarch64, macos-aarch64, macos-x86_64, windows-x86_64]
+    runs-on: ubuntu-latest   # use macos-latest / windows-latest for those targets
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build binary (once per arch)
+        run: echo "TODO: compile the release binary for ${{ matrix.target }}"
+      - name: Package artifact
+        run: echo "TODO: tar.gz (unix) / zip (windows) with binary + docs + checksums"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bin-${{ matrix.target }}
+          path: dist/
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: dist }
+      - name: Compute SHA256 checksums
+        run: echo "TODO: sha256sum dist/**/* > dist/SHA256SUMS"
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/**/*
+          generate_release_notes: true   # or extract the section from CHANGELOG.md
+
+  # --- Optional packaging jobs (reuse the artifacts above; do NOT recompile) ---
+  # docker:   build multi-arch images reusing the native binaries, push to registry
+  # nfpm:     generate RPM/DEB from the binary via a single nfpm.yaml
+  # aur:      publish PKGBUILD to the Arch User Repository
+  # homebrew: bump the formula in your own tap pointing at the release assets
+  # crates:   cargo publish   (or npm publish / dotnet nuget push / twine upload)

@@ -1,0 +1,69 @@
+{
+  "skill_name": "clean-architecture-guardian",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Dá uma olhada nesse PriceService.cs do meu projeto e me diz se a arquitetura está ok. Ele é um \"serviço de domínio\" que fica na camada Domain.",
+      "expected_output": "Relatório de achados ordenado por severidade que identifica a violação de direção de dependência (Domain instanciando HttpClient e referenciando AppDbContext/Infrastructure) como crítica, aponta SRP, cita arquivo:linha, propõe porta IQuoteProvider + adaptador, recomenda um teste de arquitetura para travar a fronteira e mantém o escopo delegando profundidade idiomática às skills irmãs.",
+      "files": ["evals/files/backend-dip/PriceService.cs"],
+      "expectations": [
+        "Identifica que a camada Domain depende de Infrastructure/EF e instancia HttpClient, violando a direção de dependência (DIP)",
+        "Classifica a violação de camada/DIP com a severidade mais alta (crítico)",
+        "Recomenda definir uma porta/interface (ex.: IQuoteProvider) no domínio e implementar o adaptador na Infrastructure",
+        "Aponta a violação de SRP: o método mistura I/O (HTTP + SaveChanges) com regra de negócio",
+        "Cada achado relevante cita a localização no arquivo (arquivo e/ou linha) e o princípio violado",
+        "A saída é um relatório estruturado de achados (não apenas prosa), com correção concreta por achado",
+        "Não conclui que o código está ok; propõe melhorias acionáveis",
+        "Recomenda automatizar a fronteira de camada com um teste de arquitetura nomeado (ex.: NetArchTest/ArchUnitNET) para evitar regressão",
+        "Mantém o escopo arquitetural e delega a profundidade idiomática/segurança (ex.: token/secrets) a uma skill irmã nomeada (ex.: csharp-craft) em vez de resolver tudo inline"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Esse componente PortfolioCard.tsx parece estar fazendo coisa demais. Pode revisar a estrutura e me dizer como organizar melhor?",
+      "expected_output": "Achados que identificam SRP (fetch + cálculo de lucro + formatação + render) e a direção de import (feature importando da camada app), com proposta de hook + funções puras, nomeação do padrão porta/Adapter para isolar dados, recomendação de ferramenta de fronteira (eslint-plugin-boundaries/dependency-cruiser) notando que paths do TS não são fronteira, e delegação da implementação React à skill irmã.",
+      "files": ["evals/files/frontend-srp/PortfolioCard.tsx"],
+      "expectations": [
+        "Identifica violação de SRP: o componente mistura data fetching, cálculo de negócio (lucro) e formatação além de renderizar",
+        "Recomenda extrair a busca de dados para um hook e a lógica/formatadores para funções puras separadas",
+        "Aponta a violação de direção de dependência entre camadas (feature importando da camada app, ex.: ../../app/store)",
+        "Cada achado cita a localização no arquivo e o princípio/regra envolvido",
+        "Atribui severidade aos achados e entrega um relatório estruturado com correção concreta",
+        "Não conclui que o código está ok; propõe melhorias acionáveis",
+        "Recomenda automatizar a fronteira de import com ferramenta nomeada (ex.: eslint-plugin-boundaries ou dependency-cruiser), notando que aliases/paths do TS não são fronteira",
+        "Mantém o escopo e delega a implementação React (estado/data-fetching/hooks) a uma skill irmã nomeada (ex.: react-frontend-engineer)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Revisa o OrderController.cs antes de eu fazer o merge — quero garantir que está respeitando Clean Architecture.",
+      "expected_output": "Achados que detectam o modelo anêmico, regra de negócio no controller e o acoplamento ao DbContext; recomenda mover o comportamento para o agregado, delega a modelagem tática à ddd-implementation, recomenda um teste de arquitetura, cita arquivo:linha e severidade.",
+      "files": ["evals/files/mixed-review/OrderController.cs"],
+      "expectations": [
+        "Detecta o modelo de domínio anêmico (Order com apenas getters/setters) e recomenda pôr o comportamento na entidade/agregado (ex.: order.Confirm())",
+        "Detecta regra de negócio na camada de apresentação (validações, cálculo de total e desconto VIP dentro do controller) e indica que deveria viver no domínio",
+        "Aponta o acoplamento da Api ao DbContext/Infrastructure e/ou a ausência de uma porta de repositório",
+        "Sugere delegar a modelagem tática do domínio (entidade rica/agregado) à skill ddd-implementation",
+        "Cada achado cita a localização no arquivo, o princípio/regra e a correção concreta, com severidade",
+        "A saída é um relatório estruturado ordenado por severidade",
+        "Recomenda automatizar a fronteira de camada com um teste de arquitetura nomeado (ex.: NetArchTest/ArchUnitNET)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Herdei esse CountryLookup.cs e preciso adicionar um país novo. Antes disso, você acha que está bem feito?",
+      "expected_output": "Achados que identificam overengineering (IRepository<T> genérico, Strategy de 1 impl, Factory para um lookup trivial), recomendam simplificar, nomeiam princípios/heurísticas formais (ISP/DIP, regra do três / speculative generality), não sugerem mais padrões, e mantêm o escopo delegando profundidade às skills irmãs.",
+      "files": ["evals/files/overengineering/CountryLookup.cs"],
+      "expectations": [
+        "Identifica overengineering: Strategy com uma só implementação, Factory desnecessária e IRepository<T> genérico para uma tabela de referência trivial",
+        "Recomenda simplificar (ex.: um dicionário/lookup ou um repositório específico mínimo) removendo as abstrações sem ganho",
+        "Explica que um design pattern deve responder a uma dor real/demonstrada e que um caso fixo único não justifica Strategy/Factory",
+        "NÃO recomenda introduzir novos padrões ou mais abstração",
+        "Cita a localização no arquivo e atribui severidade aos achados",
+        "Entrega um relatório estruturado com correção concreta, reconhecendo que a intenção é melhorar antes de estender",
+        "Nomeia princípios/heurísticas formais ao justificar (ex.: ISP/DIP e a regra do três / speculative generality)",
+        "Mantém o escopo e delega a profundidade (EF/DDD/idiomas C#) a skills irmãs nomeadas em vez de resolver tudo inline"
+      ]
+    }
+  ]
+}

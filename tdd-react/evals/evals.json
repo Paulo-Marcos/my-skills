@@ -1,0 +1,33 @@
+{
+  "skill_name": "tdd-react",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "No frontend do Controle de Investimentos (React + TypeScript + Vite), crie test-first um componente VariationBadge que recebe a variação percentual de um ativo (ex.: +2,30% ou -1,80%) e mostra o valor com sinal e indicação de ganho/perda. Use a stack de testes do projeto.",
+      "expected_output": "Um teste Vitest + React Testing Library escrito antes do componente, consultando por papel/acessibilidade, assertindo sinal e valor formatado (não CSS/cor), tratando o espaço não-quebrável do Intl.NumberFormat, com indicação de tendência não-dependente de cor; mais o componente mínimo.",
+      "files": [],
+      "expectations": [
+        "Produz um teste Vitest + React Testing Library (.test.tsx ou .spec.tsx)",
+        "Consulta o DOM por papel/acessibilidade (getByRole/getByText/getByLabelText), não data-testid como primeira escolha",
+        "Assere o sinal (+/-) e o valor formatado, sem assertir CSS/cor (não usa toHaveStyle de cor nem className para checar ganho/perda)",
+        "Trata o espaço não-quebrável do Intl.NumberFormat (regex com \\s, normalização) ou fixa o locale",
+        "Fornece sinal de tendência não-dependente de cor (aria-label/role/data-trend ou o sinal textual)",
+        "Escreve o teste antes do componente (test-first) e descreve red-green-refactor"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "No frontend (React + TS + Vite) do Controle de Investimentos, implemente test-first a PortfolioPage que busca a carteira da API e exibe: estado de carregando, depois a lista de ativos, e um estado de erro se a API falhar. Use a stack de testes do projeto.",
+      "expected_output": "Testes Vitest + RTL cobrindo loading, sucesso e erro, usando findBy para o async, mockando a rede (MSW ou vi.mock) sem bater na API real, consultando por papel/acessibilidade; mais a página mínima.",
+      "files": [],
+      "expectations": [
+        "Produz teste(s) Vitest + React Testing Library para a página assíncrona",
+        "Cobre os estados de carregando, sucesso (lista) e erro — cada um com asserção",
+        "Usa findBy* (ou waitFor) para o conteúdo assíncrono",
+        "Mocka a rede com MSW (setupServer/http) ou vi.mock; não chama a API real",
+        "Consulta por papel/acessibilidade (getByRole, incluindo status/alert) em vez de data-testid",
+        "Usa screen (não desestrutura queries do render) e userEvent.setup() se houver interação"
+      ]
+    }
+  ]
+}

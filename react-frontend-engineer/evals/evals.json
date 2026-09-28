@@ -1,0 +1,51 @@
+{
+  "skill_name": "react-frontend-engineer",
+  "evals": [
+    {
+      "id": 0,
+      "name": "architecture-scaffold",
+      "prompt": "Vou começar o frontend do meu controle de investimentos em React + TypeScript com Vite. A pasta frontend/ ainda está vazia. Como devo organizar as pastas para isso escalar bem conforme eu for adicionando features (ações, dashboard, lançamentos)? Onde fica a camada que chama a API .NET? E como eu garanto que isso não vire uma bagunça de imports com o tempo?",
+      "expected_output": "Estrutura feature-first mapeada em src/{app,pages,features,components,services,hooks,lib}; layout interno de uma feature; dependências unidirecionais + proibição de import entre features; camada de API única e tipada + hooks de query por feature; enforcement por ESLint; higiene de imports (alias, barrels); disciplina de dinheiro/entities.",
+      "files": [],
+      "expectations": [
+        "Recomenda arquitetura feature-first (agrupar por feature/domínio, não por tipo técnico)",
+        "Usa/mapeia a estrutura do projeto src/{app,pages,features,components,services,hooks,lib}",
+        "Define dependências unidirecionais e proíbe import entre features (compor em pages/app)",
+        "Especifica camada de API única e tipada (cliente HTTP) + requests por feature em hooks de query",
+        "Propõe enforcement mecânico das fronteiras via ESLint (import/no-restricted-paths ou boundaries)",
+        "Trata higiene de imports: path alias e barrels com parcimônia (sem export *)",
+        "Aborda a disciplina de dinheiro (Intl.NumberFormat/sem float) ou propõe entities/ para modelos de domínio compartilhados"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "effect-antipattern-review",
+      "prompt": "Revisa esse componente PositionList (fetch manual em useEffect, total como estado derivado em outro useEffect, key por índice, ganho/perda só por cor, sem estados de vazio/erro, dinheiro sem formatação).",
+      "expected_output": "Aponta os antipadrões e entrega o componente corrigido.",
+      "files": [],
+      "expectations": [
+        "Identifica que `total` é estado derivado e deve ser calculado no render (sem useEffect+useState)",
+        "Aponta o fetch manual no useEffect e recomenda TanStack Query/SWR (cita cache/corrida/double-fetch do StrictMode)",
+        "Aponta key={i} por índice e recomenda id estável",
+        "Aponta ganho/perda só por cor e recomenda sinal/ícone + contraste (a11y WCAG 1.4.1)",
+        "Aponta os estados de UI faltantes (erro e/ou vazio)",
+        "Fornece o componente corrigido completo (código concreto)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "state-management-decision",
+      "prompt": "No meu app de investimentos vou ter: a carteira de posições que vem da API e atualiza quando eu lanço uma compra ou venda; filtros de busca e ordenação na tela de ações; o tema claro/escuro; e o usuário logado. Onde eu guardo cada um desses estados? Já vi gente usando Redux pra tudo — eu preciso de Redux aqui?",
+      "expected_output": "Distingue server/client state e roteia cada estado para a ferramenta certa, concluindo que Redux não é necessário.",
+      "files": [],
+      "expectations": [
+        "Distingue explicitamente server state de client state",
+        "Carteira/posições = server state via TanStack Query, com invalidação após compra/venda",
+        "Filtros/ordenação = estado de URL (useSearchParams/nuqs)",
+        "Tema e usuário logado = React Context (valor estável, baixa frequência)",
+        "Conclui que Redux NÃO é necessário aqui (sem gatilho), sugerindo Zustand antes de Redux se escalar",
+        "Alerta sobre o pitfall de re-render do Context OU usa parsers tipados/nuqs para o estado de URL"
+      ]
+    }
+  ]
+}

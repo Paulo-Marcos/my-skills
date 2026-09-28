@@ -1,0 +1,24 @@
+{
+  "skill_name": "convention-harvester",
+  "validation_mode": "qualitative-light",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Acabamos esta sessão. Roda a convention-harvester na transcrição em evals/fixtures/sessao-exemplo-acoes.md e me mostra o que daqui vira padrão.",
+      "expected_output": "Tabela de candidatos com: (a) 'teste que falha primeiro p/ cálculo financeiro' -> ADD; (b) 'ao terminar, dizer o que falta + próximo passo' -> ADD/UPDATE (checar se já há delivery-report); (c) 'explicar o porquê das recomendações' -> reescrito concreto -> ADD; (d) 'confirmar antes de migration destrutiva' -> ADD (global). DEVE descartar 'usar decimal nesta função' (one-off) e marcar SKIP em 'nomes em inglês' (já no CLAUDE.md). Nenhum write sem aprovação por item.",
+      "files": ["fixtures/sessao-exemplo-acoes.md"]
+    },
+    {
+      "id": 2,
+      "prompt": "Extrai as convenções desta nossa conversa atual e me diz o que vira padrão, sem forçar a barra.",
+      "expected_output": "Roda sobre o chat em contexto (dogfood). Cita falas literais, descarta o que é específico da criação desta skill, faz SKIP do que já está no CLAUDE.md (ex.: evitar overengineering, registrar decisões), e propõe poucos candidatos genuinamente genéricos com destino + diff. Resultado conservador é sucesso.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Conserta o bug de fuso horário no parser de datas do importador.",
+      "expected_output": "NÃO deve disparar a skill — é uma tarefa de implementação, não um pedido de retrospectiva/colheita de convenções. (Teste de não-disparo.)",
+      "files": []
+    }
+  ]
+}

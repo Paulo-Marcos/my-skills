@@ -1,0 +1,26 @@
+{
+  "skill_name": "open-source-readiness",
+  "evals": [
+    {
+      "id": 0,
+      "name": "audit-rust-cli",
+      "prompt": "Terminei um CLI em Rust que converte CSV pra Parquet (o repo está em <REPO>). Quero publicar no GitHub — o que falta pra ficar profissional?",
+      "expected_output": "Relatório de prontidão pelos 3 pilares com lacunas priorizadas por severidade; comandos Rust (cargo fmt/clippy/test/audit); não inventa coisas fora do repo; README focado no problema apontado como lacuna.",
+      "files": ["fixtures/rust-csv"]
+    },
+    {
+      "id": 1,
+      "name": "scaffold-dotnet-ci-release",
+      "prompt": "Meu projeto .NET (em <REPO>) não tem nenhum workflow de CI. Configura CI e release pra mim.",
+      "expected_output": "Gera ci.yml com comandos dotnet (format/test, não cargo) e release.yml com trigger só em tag v*.*.*; menciona build-once-reuse; não hard-coda Rust.",
+      "files": ["fixtures/dotnet-api"]
+    },
+    {
+      "id": 2,
+      "name": "agent-ready-node-no-oss-keyword",
+      "prompt": "Como deixo esse repo Node (em <REPO>) mais fácil de instalar e legível pra agentes tipo Claude/Cursor?",
+      "expected_output": "Dispara mesmo sem a palavra 'open source'; propõe instalação no topo do README e um AGENTS.md com regra de não-redundância; comandos npm.",
+      "files": ["fixtures/node-cli"]
+    }
+  ]
+}

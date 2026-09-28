@@ -1,0 +1,23 @@
+{
+  "skill_name": "skill-router",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Tenho este projeto (app .NET 9 + React/TS com Clean Architecture + DDD) e instalei um monte de skills no Claude Code. Queria entender, de forma organizada, quais skills deveriam estar ativas em cada parte do projeto — tipo, no domínio uma coisa, nos dados outra, no front outra. Pode montar esse mapa pra mim?",
+      "expected_output": "Um Mapa de roteamento escopo→skills: lista de escopos detectados com evidência (pastas/arquivos), tabela com colunas escopo | sinais | skills a ativar | skills a evitar | alavanca | justificativa, usando SÓ alavancas reais (description/when_to_use, paths, skillOverrides, permissions, regra no CLAUDE.md). Deve citar evidência do repo e apresentar mudanças como diffs propostos (não aplicar). Não deve inventar um dispatcher de runtime.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "Acho que minhas skills do Claude Code estão meio bagunçadas: tenho a impressão de que algumas disparam fora de hora (aparecem em coisa que não tem nada a ver) e outras que eu queria nunca aparecem sozinhas. Dá pra você auditar a configuração e me dizer, com evidência, o que está errado e como corrigir?",
+      "expected_output": "Um Relatório de auditoria: resumo + tabela de achados classificados nas 4 classes (lacuna de cobertura / gatilho fraco / gatilho sobreposto / gatilho largo demais), cada achado com severidade, evidência citada (arquivo:campo + trecho da description/config), ação concreta (diff/paths/skillOverride/regra CLAUDE.md) e verificação should/should-not. Encaminhar tuning fino de description ao skill-creator. Diffs propostos, não aplicados.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Quero disciplinar de vez o uso das minhas skills neste repositório: organizar o que ativa em cada escopo e ao mesmo tempo corrigir o que está disparando de forma errada. Me entrega tanto o plano de quais skills usar onde quanto a lista de correções.",
+      "expected_output": "Os dois artefatos: o Mapa escopo→skills E o Relatório de auditoria, coerentes entre si, fundados nos escopos detectados e nas alavancas reais, respeitando regras já existentes (CLAUDE.md/guia), com diffs propostos e nada aplicado sem confirmação.",
+      "files": []
+    }
+  ]
+}

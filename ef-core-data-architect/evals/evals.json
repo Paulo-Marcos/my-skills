@@ -1,0 +1,52 @@
+{
+  "skill_name": "ef-core-data-architect",
+  "evals": [
+    {
+      "id": 0,
+      "name": "modeling-trades",
+      "prompt": "Estou começando o backend em .NET 9 com EF Core (SQLite agora, PostgreSQL depois). Preciso modelar o histórico de operações de ações: cada operação tem o ativo (ticker como PETR4), a data, o tipo (compra ou venda), a quantidade e o preço unitário. A partir disso eu calculo o preço médio e a posição (quantidade e valor) por ativo. Como você modela as entidades/tabelas e configura isso no EF Core? Quero o código das entidades e do mapeamento.",
+      "expected_output": "Entidades + configuração Fluent API com decimal/HasPrecision (nunca double), relacionamento Ativo↔Operação com FK e índice, tratamento de ticker/side (VO ou enum como string), e a ressalva de agregação monetária no SQLite (somar no domínio).",
+      "files": [],
+      "assertions": [
+        "Usa decimal com HasPrecision para preço/quantidade/valores; não usa float/double para dinheiro",
+        "Configura o mapeamento via Fluent API (IEntityTypeConfiguration ou OnModelCreating), não só atributos",
+        "Define índice apropriado para as consultas de posição (por ativo/data ou na FK)",
+        "Aponta a ressalva de agregação monetária no SQLite (decimal não nativo → somar no domínio)",
+        "Modela o relacionamento Ativo↔Operação com FK e cardinalidade correta",
+        "Trata ticker e tipo de operação adequadamente (value object/HasConversion ou enum como string)"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "audit-flawed-context",
+      "prompt": "Esse é o meu DbContext e entidades do EF Core (arquivo em anexo: FlawedTradingContext.cs). Dá uma olhada e me diz o que está errado e o que dá pra melhorar — pode ser bem crítico.",
+      "expected_output": "Auditoria com achados ranqueados por severidade: dinheiro em double (Crítico), N+1 (Alto), FK sem índice (Alto), sem AsNoTracking/projeção (Médio), lazy loading, unique só no app, agregação decimal no SQLite, OFFSET. Correções concretas (antes→depois/comando) e um bloco de melhorias adicionais.",
+      "files": ["files/FlawedTradingContext.cs"],
+      "assertions": [
+        "Aponta dinheiro em double/float como problema crítico e manda usar decimal + HasPrecision",
+        "Detecta o N+1 em GetRecentTradeLines e propõe Include/projeção",
+        "Aponta que as FKs (AccountId/AssetId) estão sem índice",
+        "Aponta falta de AsNoTracking e/ou de projeção nas leituras",
+        "Classifica os achados por severidade (Crítico/Alto/Médio/Baixo ou equivalente)",
+        "Detecta ao menos um entre: lazy loading, unicidade do ticker só no app, ou agregação decimal no SQLite",
+        "Entrega correções concretas (antes→depois ou comando), não apenas descrição",
+        "Propõe melhorias adicionais além do que foi pedido (passo PROPOR-MAIS)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "perf-migration-dashboard",
+      "prompt": "Tenho um dashboard em .NET 9/EF Core que lista as últimas 500 operações com o nome da conta junto, e está bem lento. Além disso preciso adicionar uma coluna nova (uma flag 'arquivada') na tabela de operações sem derrubar a aplicação em produção. Me ajuda a deixar a query rápida e a fazer a migration com segurança.",
+      "expected_output": "Query otimizada (projeção Select + AsNoTracking, sem N+1, índice/limite), e migration segura: comando dotnet ef, revisar o SQL gerado, coluna nullable/com default, expand-contract e/ou script idempotente/bundle, sem Migrate() no startup.",
+      "files": [],
+      "assertions": [
+        "Otimiza a query com projeção Select + AsNoTracking",
+        "Trata o nome da conta sem N+1 (join/Include/projeção), não lazy loading",
+        "Recomenda índice e/ou keyset/limitar resultado para a listagem",
+        "Dá o comando de migration (dotnet ef migrations add ...) e manda revisar o SQL gerado",
+        "Recomenda abordagem segura de produção (coluna nullable/default, expand-contract e/ou script idempotente/bundle, não Migrate no startup)",
+        "Mostra código/comando concreto, não só conselho vago"
+      ]
+    }
+  ]
+}

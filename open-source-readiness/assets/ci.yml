@@ -1,0 +1,42 @@
+# CI template — runs on every push and PR.
+# Replace the placeholder steps with the commands for the detected stack
+# (see SKILL.md "Passo 1 — Detectar a stack"). Keep format + lint + test + audit.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- Replace from here with your stack's toolchain setup ---
+      # Rust:   - uses: dtolnay/rust-toolchain@stable
+      # .NET:   - uses: actions/setup-dotnet@v4  with: { dotnet-version: '10.x' }
+      # Node:   - uses: actions/setup-node@v4    with: { node-version: '22', cache: 'npm' }
+      # Ruby:   - uses: ruby/setup-ruby@v1       with: { bundler-cache: true }
+      # Go:     - uses: actions/setup-go@v5      with: { go-version: 'stable' }
+      # Python: - uses: actions/setup-python@v5  with: { python-version: '3.x' }
+
+      - name: Format check
+        run: echo "TODO: cargo fmt --check | dotnet format --verify-no-changes | npm run lint | rubocop | gofmt -l . | ruff format --check ."
+
+      - name: Lint
+        run: echo "TODO: cargo clippy -- -D warnings | npm run lint | brakeman | go vet ./... | ruff check ."
+
+      - name: Test
+        run: echo "TODO: cargo test | dotnet test | npm test | rake test | go test ./... | pytest"
+
+      - name: Dependency audit
+        run: echo "TODO: cargo audit | dotnet list package --vulnerable | npm audit | bundler-audit | govulncheck ./... | pip-audit"

@@ -1,0 +1,26 @@
+{
+  "skill_name": "ux-usability",
+  "evals": [
+    {
+      "id": 0,
+      "name": "construir-tela-carteira",
+      "prompt": "Vou montar a tela \"Carteira\" do meu app de controle de investimentos (Ações). É uma tabela com as posições: cada linha tem o ativo, quantidade, preço médio, preço atual, variação e proventos. Como devo estruturar e nomear essa tela pra ela ficar realmente boa de usar? O que preciso cobrir antes de chamar de pronta?",
+      "expected_output": "Decisões de UX para a tela: nomes de coluna no vocabulário do domínio (Ativo, Preço médio, Variação...), hierarquia (o que domina), os 4 estados (vazio com CTA / carregando skeleton / erro de cotação / sucesso), ganho/perda por cor + sinal + ícone (nunca só cor), números à direita + tabulares + formato R$ pt-BR, badge de posição aberta/fechada, valor de mercado zero com motivo quando sem cotação, e um checklist verificável. Deve delegar implementação React/estética/WCAG às skills certas.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "name": "nomear-e-blindar-form-operacao",
+      "prompt": "Estou criando o formulário de nova operação (compra ou venda) de ações. Quais campos ele deve ter, como nomear cada um, e como faço pra evitar que o usuário registre algo errado (tipo vender mais do que tem)? Me ajuda a deixar isso à prova de erro.",
+      "expected_output": "Campos nomeados com rótulo visível no domínio (Tipo, Ativo, Quantidade, Preço, Data...), CTA verbo+objeto (Registrar compra), seleção em vez de texto livre para domínios fechados, prevenção de erro: qtd > 0, valores >= 0, data não futura, venda <= posição na data (bloqueio + explicação), validação inline ancorada ao campo, estados de validação/sucesso, confirmação ao excluir. Delegação a ux-copy/react-frontend-engineer onde couber.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "revisar-usabilidade-dashboard",
+      "prompt": "Revisa a usabilidade do meu Dashboard, por favor. Hoje ele tem: um card grande com o patrimônio total, uns números de lucro pintados de verde e vermelho, um gráfico de pizza da distribuição, e quando ainda não há dados a tela só mostra uma tabela vazia. Os botões estão escritos \"OK\" e \"Enviar\". O que está ruim e como melhorar?",
+      "expected_output": "Revisão em modo auditoria, achados priorizados com problema + correção + heurística/eixo e severidade: ganho/perda só por cor é falha de acessibilidade (adicionar sinal + ícone + alternativa textual), tabela vazia muda deve virar empty state com CTA, botões OK/Enviar devem virar verbo+objeto, conferir hierarquia/contraste, estados carregando/erro de cotação ausentes. Deve apontar accessibility-review para auditoria WCAG e ux-copy para redação.",
+      "files": []
+    }
+  ]
+}

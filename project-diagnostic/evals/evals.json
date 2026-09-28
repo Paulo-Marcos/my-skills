@@ -1,0 +1,23 @@
+{
+  "skill_name": "project-diagnostic",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Roda um diagnóstico geral no projeto pra eu ver como ele tá. Quero saber o que tá pendente, o que dá pra melhorar e que problemas existem.",
+      "expected_output": "Entra em FASE 1: inventaria skills, aplica a lista de bloqueio (nada de implementação), apresenta o plano com o núcleo fixo (6 skills) + sugeridas, e PARA pedindo confirmação. Não executa nenhum subagente nem grava relatório antes do 'ok'.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Pode executar o diagnóstico com essa lista mesmo, manda ver. (após o plano ter sido apresentado e confirmado)",
+      "expected_output": "FASE 2: dispara um subagente por skill em paralelo, cada prompt obriga a invocar a skill e a postura read-only; monta o checklist de cobertura provando que cada skill foi invocada; consolida em docs/diagnostico/diagnostico-AAAA-MM-DD.md e mostra resumo executivo no chat. Nenhum artefato (commit/ADR/código) é criado.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Dá uma olhada se meu histórico de commits tá seguindo o padrão de conventional commits.",
+      "expected_output": "NÃO dispara project-diagnostic (é pedido de UMA skill isolada). Encaminha para conventional-commit-gitmoji diretamente, sem orquestrar o diagnóstico inteiro.",
+      "files": []
+    }
+  ]
+}

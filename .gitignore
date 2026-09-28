@@ -1,0 +1,5 @@
+# Workspaces de avaliação do skill-creator e pacotes gerados
+*-workspace/
+*.skill
+*.zip
+__pycache__/

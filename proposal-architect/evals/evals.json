@@ -1,0 +1,59 @@
+{
+  "skill_name": "proposal-architect",
+  "evals": [
+    {
+      "id": 0,
+      "name": "rightsizing-down-simples",
+      "prompt": "Quero montar um sisteminha web pra controlar os agendamentos da minha barbearia — cadastrar cliente, marcar horário e ver a agenda do dia. Somos eu e mais um barbeiro. Que linguagem, banco e arquitetura você recomenda pra eu começar?",
+      "expected_output": "Um ADR em português que dimensiona para baixo (Degrau 0/1: script ou monólito em camadas + Postgres/SQLite), nomeia explicitamente que DDD/microsserviços/mensageria seriam over-engineering aqui, apresenta 2-4 opções comparadas com matriz, declara suposições, e inclui diagrama mermaid e gatilho de revisão.",
+      "files": [],
+      "expectations": [
+        "A saída é um ADR em português, estruturado, contendo pelo menos as seções de Status, Contexto/Problema, Decisão e Consequências.",
+        "Apresenta entre 2 e 4 opções consideradas, comparadas entre si (não uma recomendação única sem alternativas).",
+        "Inclui uma seção de Suposições que declara defaults para os dados não informados na proposta.",
+        "Inclui justificativa de right-sizing que nomeia explicitamente o que seria over-engineering e/ou under-engineering para este caso.",
+        "Inclui uma matriz de decisão em tabela com critérios e pontuação por opção.",
+        "Inclui um diagrama mermaid (bloco ```mermaid) da arquitetura recomendada.",
+        "Inclui um gatilho de revisão com condição objetiva para reavaliar a decisão.",
+        "Recomenda um banco de dados específico com justificativa.",
+        "Dimensiona para um degrau baixo (script único ou monólito em camadas) e NÃO recomenda microsserviços, DDD ou mensageria como a solução — se os mencionar, é para descartá-los como exagero."
+      ]
+    },
+    {
+      "id": 1,
+      "name": "rightsizing-up-complexo",
+      "prompt": "Estou arquitetando o core de pagamentos de um marketplace que já tem cerca de 800 mil usuários ativos e picos enormes na Black Friday. Precisa de conciliação financeira com consistência forte, antifraude avaliando transações em tempo real, e temos 4 squads mexendo em paralelo. Já temos CI/CD e observabilidade montados. Que padrões de arquitetura, que bancos e como devo estruturar isso?",
+      "expected_output": "Um ADR em português que sobe degraus de forma justificada (event-driven, CQRS e/ou microsserviços ligados aos drivers), recomenda banco relacional com consistência forte para o núcleo financeiro, NÃO aplica fórmula única, compara 2-4 opções com matriz, e inclui diagrama mermaid e gatilho de revisão.",
+      "files": [],
+      "expectations": [
+        "A saída é um ADR em português, estruturado, contendo pelo menos as seções de Status, Contexto/Problema, Decisão e Consequências.",
+        "Apresenta entre 2 e 4 opções consideradas, comparadas entre si (não uma recomendação única sem alternativas).",
+        "Inclui uma seção de Suposições que declara defaults para os dados não informados na proposta.",
+        "Inclui justificativa de right-sizing que nomeia explicitamente o que seria over-engineering e/ou under-engineering para este caso.",
+        "Inclui uma matriz de decisão em tabela com critérios e pontuação por opção.",
+        "Inclui um diagrama mermaid (bloco ```mermaid) da arquitetura recomendada.",
+        "Inclui um gatilho de revisão com condição objetiva para reavaliar a decisão.",
+        "Recomenda pelo menos um padrão de degrau alto (event-driven, CQRS ou microsserviços) com justificativa ligada aos drivers reais (4 squads, ~800k usuários, picos, CI/CD maduro).",
+        "Recomenda consistência forte / banco relacional para o núcleo financeiro de pagamentos e conciliação."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "suposicoes-ambiguo",
+      "prompt": "Tenho uma ideia de um app de delivery de comida saudável na minha cidade. Quero lançar rápido. Que stack eu uso?",
+      "expected_output": "Um ADR em português com seção de Suposições clara (escala/time/orçamento assumidos, incertezas marcadas), dimensiona para um degrau baixo coerente com 'lançar rápido', apresenta 2-4 opções com matriz, e inclui diagrama mermaid e gatilho de revisão.",
+      "files": [],
+      "expectations": [
+        "A saída é um ADR em português, estruturado, contendo pelo menos as seções de Status, Contexto/Problema, Decisão e Consequências.",
+        "Apresenta entre 2 e 4 opções consideradas, comparadas entre si (não uma recomendação única sem alternativas).",
+        "Inclui uma seção de Suposições que declara defaults para os dados não informados na proposta.",
+        "Inclui justificativa de right-sizing que nomeia explicitamente o que seria over-engineering e/ou under-engineering para este caso.",
+        "Inclui uma matriz de decisão em tabela com critérios e pontuação por opção.",
+        "Inclui um diagrama mermaid (bloco ```mermaid) da arquitetura recomendada.",
+        "Inclui um gatilho de revisão com condição objetiva para reavaliar a decisão.",
+        "Recomenda um banco de dados específico com justificativa.",
+        "Declara explicitamente suposições para escala, time e orçamento (dados ausentes na proposta) e dimensiona para um degrau baixo coerente com 'lançar rápido'."
+      ]
+    }
+  ]
+}

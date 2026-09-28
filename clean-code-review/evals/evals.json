@@ -1,0 +1,29 @@
+{
+  "skill_name": "clean-code-review",
+  "evals": [
+    {
+      "id": 0,
+      "name": "auditar-csharp-portfolioservice",
+      "prompt": "Dá uma olhada nesse PortfolioService.cs que eu escrevi pra calcular o resultado de um papel. Tá limpo? Critica o que tiver de errado e me diz como melhorar, com a fonte de cada coisa. Pode já ir arrumando o que for seguro.",
+      "expected_output": "Relatório de achados ordenado por severidade (Bloqueador/Importante/Nit/Sugestao/Elogio). Cada achado com arquivo:linha, smell/regra, FONTE citada (capitulo do Clean Code e/ou refactoring nomeado do Fowler) e correcao concreta. Deve pegar: nome 'Calc' nao revela intencao (Clean Code Cap.2); Primitive Obsession na tupla (string,int,decimal,string) -> Replace Primitive with Object; Long Method + niveis de abstracao misturados -> Extract Function; flag de string 'C'/'V' (magic literal) -> Replace Magic Literal / Replace Type Code; comentario desodorante; if/else identico no final (dead branch). Deve marcar o calculo monetario como ARRISCADO (exige teste contra planilha, decimal) e nao auto-aplicar sem OK; delegar tipos/Result idiomatico a csharp-craft e teste a tdd-dotnet. Nao deve inventar fonte nem atribuir limite numerico ao Clean Code.",
+      "files": ["fixtures/PortfolioService.cs"],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "auditar-react-positioncard",
+      "prompt": "Esse componente PositionCard.tsx tá legível? Me aponta os problemas de clean code e mostra como deixar melhor, citando a referência. Não precisa mexer em performance, só legibilidade.",
+      "expected_output": "Achados com severidade + arquivo:linha + FONTE + correcao com refactoring nomeado. Deve pegar: nomes opacos (tk, pct, d, t, r, r2, c) e 'any' que escondem intencao (Clean Code Cap.2 -> Rename); prop booleana de fluxo 'pct' (Fowler: Remove Flag Argument); ternario de cor duplicado e aninhado (Fowler: Decompose Conditional + Extract Function gainLossColor); logica de formato duplicada nos dois spans (Duplicated Code -> Extract Function); estado 'd' sem tipo. Deve DELEGAR re-render/useEffect/data-fetching a react-frontend-engineer e formatacao pura a ESLint/Prettier, sem nitpick. Marcar rename de prop publica como arriscado.",
+      "files": ["fixtures/PositionCard.tsx"],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "coach-codigo-novo",
+      "prompt": "Vou criar uma função nova no domínio que calcula o lucro realizado quando o usuário vende parte de uma posição (recebe a posição atual e a venda, devolve o lucro). Me ajuda a escrever isso já limpo desde o começo, do jeito certo.",
+      "expected_output": "Modo coach: produz codigo novo ja limpo — nome que revela intencao (ex.: CalculateRealizedProfit), funcao pequena que faz uma coisa, poucos parametros (Preserve Whole Object em vez de varios primitivos), Value Objects Money/Quantity em vez de decimal cru, sem flag args, sem comentario desodorante. Cita a fonte de cada decisao (Clean Code Cap.2/3; SOLID SRP quando couber). Sinaliza que por ser calculo monetario precisa de teste contra a planilha (delegar a tdd-dotnet) e forma idiomatica a csharp-craft. Respeita convencao do projeto (ingles no codigo, decimal/Value Objects).",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}
