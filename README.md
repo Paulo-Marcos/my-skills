@@ -46,3 +46,18 @@ Uma cópia antiga com o mesmo nome no destino não é apagada: vai para
 
 Junction, e não symlink, porque não exige administrador nem Modo de
 Desenvolvedor e funciona para qualquer pasta num disco local.
+
+## Skills de terceiros
+
+Vieram de repositórios da comunidade e moravam dentro do gerador-cortes até
+28/09/2026 (D-775). O `source:` no frontmatter de cada `SKILL.md` aponta a
+origem; ao atualizar, compare com ela antes.
+
+| Skill | Origem |
+|---|---|
+| `clean-code` | [ClawForge](https://github.com/jackjin1997/ClawForge) |
+| `senior-frontend` | [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) |
+| `ui-skills` | [ibelick/ui-skills](https://github.com/ibelick/ui-skills) |
+| `react-best-practices`, `uncle-bob-craft` | comunidade (sem repositório declarado) |
+| `remotion-best-practices` | Remotion (ver `metadata` no frontmatter) |
+| `domain-driven-design` | própria |
