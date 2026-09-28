@@ -1,0 +1,22 @@
+#!/bin/sh
+# Valida o frontmatter de toda skill alterada antes do commit: nome, descrição
+# até 1024 caracteres, chaves permitidas. Duas skills passaram do limite sem
+# ninguém ver até rodar o validador à mão (D-779 no gerador-cortes).
+#
+# Ativar uma vez por clone:  git config core.hooksPath .githooks
+
+validador=$(ls "$HOME"/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py 2>/dev/null | head -n 1)
+if [ -z "$validador" ]; then
+    echo "pre-commit: quick_validate.py do skill-creator não encontrado; validação pulada" >&2
+    exit 0
+fi
+
+skills=$(git diff --cached --name-only --diff-filter=ACMR | grep '/SKILL.md$' | cut -d/ -f1 | sort -u)
+falhou=0
+for skill in $skills; do
+    if ! saida=$(PYTHONUTF8=1 python "$validador" "$skill" 2>&1); then
+        echo "pre-commit: $skill -> $saida" >&2
+        falhou=1
+    fi
+done
+exit $falhou

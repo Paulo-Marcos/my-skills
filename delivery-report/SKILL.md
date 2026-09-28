@@ -1,24 +1,19 @@
 ---
 name: delivery-report
 description: >-
-  Protocolo de ENTREGA: define COMO o agente fecha a resposta sempre que conclui um
-  marco ou uma tarefa de desenvolvimento, com um relatório fixo de 3 partes — (1)
-  resumo claro do que foi feito (mudança + porquê + arquivo:linha + regra de negócio
-  quando houver), (2) como validar (os comandos de validação DO PROJETO, lidos do
-  AGENTS.md/CLAUDE.md — pytest, ruff, dotnet test, vitest… — com o resultado
-  esperado, e a conferência contra a fonte de verdade do domínio quando o projeto
-  tem uma) e (3) feito vs. faltando comparado ao combinado, com pontos a confirmar e
-  próximo passo. Quando a mudança externaliza/remove/move algo, o relatório traz
-  ainda a prova de não-regressão em PROD (diff de saída antes→depois) e as ações
-  manuais que o operador precisa executar em produção. As seções mapeiam 1:1 para os
-  campos do `guia:ready` (summary/file/validation/pending). Use ao terminar de
-  implementar/alterar algo substantivo e for reportar de volta — mesmo sem o usuário
-  pedir "relatório" — e quando pedirem "resumo do que foi feito", "como valido
-  isso?", "o que falta?", "isso está pronto?", "fecha essa tarefa", "pode dar
-  ready". Funciona com ou sem o Guia Fluxo ativo (sem tarefa, usa o combinado no
-  chat). NÃO use para micro-edições triviais, respostas puramente conversacionais,
-  nem como substituto de fazer o trabalho — é a CAMADA DE FECHAMENTO, complementar
-  às skills guia:ready/guia:finish (esta gera o conteúdo; o `ready` registra).
+  Protocolo de ENTREGA: como o agente fecha a resposta ao concluir um marco ou
+  tarefa de desenvolvimento, num relatório fixo de 3 partes — (1) o que foi feito
+  (mudança, porquê, arquivo:linha, regra de negócio), (2) como validar (os
+  comandos DO PROJETO, lidos do AGENTS.md/CLAUDE.md, com resultado esperado e a
+  fonte de verdade do domínio) e (3) feito vs. faltando frente ao combinado.
+  Remoção/externalização traz prova de não-regressão em PROD (antes→depois) e as
+  ações manuais do operador. Mapeia 1:1 para o `guia:ready`
+  (summary/file/validation/pending). Use ao terminar algo substantivo — mesmo
+  sem pedirem "relatório" — e quando pedirem "resumo do que foi feito", "como
+  valido isso?", "o que falta?", "isso está pronto?", "fecha essa tarefa", "pode
+  dar ready". Funciona com ou sem Guia Fluxo. NÃO use para micro-edições,
+  respostas só conversacionais, nem no lugar de fazer o trabalho — é a camada de
+  fechamento; o `ready`/`finish` registra.
 ---
 
 # delivery-report — Protocolo de entrega
@@ -131,6 +126,10 @@ executa para não regredir — cada um vira um `--pending` no ready.
   checagem manual que o substitui. Portão ou regra nova, que não tem "antes"
   para falhar, se prova por mutação: introduza a violação, veja o portão
   barrar, reverta.
+- **Garantia só se escreve medida:** "nunca", "não consegue", "bloqueia",
+  "seguro", "sem impacto" — no relatório, no commit ou no CHANGELOG — só
+  depois de testar o caso contrário e vê-lo falhar. Sem essa medida, escreva
+  o **alcance** ("vale para X; não cobre Y"), não a garantia.
 - **Manual (o usuário confere em uso real):** passos numerados com **resultado
   observável** — abrir a tela X, fazer a ação Y, ver Z aparecer. É o que o `ready` chama de `--pending`.
 - **Não-regressão em PROD:** obrigatória quando a mudança tira algo do lugar —
