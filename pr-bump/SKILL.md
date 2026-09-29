@@ -49,6 +49,15 @@ B"; arquivos só de dependência — `requirements*.txt`, lockfile,
 CI vermelho no ramo do Dependabot não condena o bump: o lockfile dele pode
 estar parcial. A prova é a atualização consolidada local.
 
+Antes de decidir o que segurar, **leia o backlog e o `dependabot.yml`**: a
+versão segurada de propósito costuma já ter demanda e motivo escritos.
+
+Confira quem **fixa** o pacote além de você: framework que exige uma versão
+exata (`npm view <framework> dependencies.<pacote>`) deixa duas cópias se só
+a sua subir — o zod do Remotion quebra o `<Composition schema>` assim. E o
+**peer** do major (`npm view <pacote>@<versao> peerDependencies`): plugin que
+exige a ferramenta num major acima não é bump, é migração.
+
 ## 2. Piso de supply-chain (antes de instalar)
 
 Para cada pacote que vai subir:
@@ -79,6 +88,12 @@ pode ser maior que a do PR):
 
 Registre dependências transitivas que mudaram junto.
 
+Lock gerado (`uv pip compile`, `pip-compile`) se **regera** a partir da
+intenção (`requirements.in`); não aceite o lock que o bot editou à mão. Lock
+que outro PR também mexeu e que o rebase "juntou sozinho" não está provado:
+instalação limpa por ele (`npm ci`, `uv pip sync`) e portão de novo sobre a
+combinação.
+
 ## 4. Verificar uma vez
 
 1. Portão completo do projeto (o do `AGENTS.md`/CI) sobre o conjunto — nunca
@@ -88,7 +103,11 @@ Registre dependências transitivas que mudaram junto.
    contagem **sem o código mudar**. Remeça no ambiente sincronizado com o
    `requirements` atualizado e explique no commit quais entradas mudaram e
    por quê. Nunca aumente um teto para "fazer passar" sem entender o erro novo.
-3. Falhou? Reproduza, descubra se é o bump, o ambiente ou teste frágil;
+3. Worktree: o `.venv` e os `node_modules` precisam refletir o lock **do
+   lote** (um `.venv` próprio sincronizado; junction só para pacote que o lote
+   não mexeu), e nada de `.env.local` sobrando de um teste no navegador —
+   há testes que dependem da URL padrão.
+4. Falhou? Reproduza, descubra se é o bump, o ambiente ou teste frágil;
    corrija o mínimo **por cima** do lote. Para isolar o culpado, use um
    worktree de rascunho e traga o resultado como pin, restrição ou correção —
    não desmonte o lote em merges individuais.
