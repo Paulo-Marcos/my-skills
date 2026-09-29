@@ -56,6 +56,11 @@ se a issue veio da mesma fonte.
 5. **Fixe os SHAs** do base e do head. Se o head mudar no meio, as verificações
    afetadas recomeçam. `git fetch origin pull/<N>/head` traz os objetos sem
    checkout.
+6. **Branch em dia com o base:** `gh pr view <N> --json mergeStateStatus`.
+   `BEHIND` (desatualizada) ou `DIRTY` (conflito): a branch se atualiza por
+   rebase **antes** da auditoria, no worktree dela; auditar um head defasado é
+   auditar uma combinação que não vai para a main. O conflito se resolve na
+   branch, nunca no merge.
 
 **Sem PR no GitHub** (branch de chip, worktree, commits locais ainda não
 enviados): o "PR" é um intervalo. `BASE=$(git merge-base origin/main <ramo>)`,
@@ -236,8 +241,10 @@ Só com o "ok" do desenvolvedor, um PR por vez:
 2. Corrija dentro do PR o que ele precisa para entrar — não mergeie defeito
    conhecido prometendo conserto depois.
 3. Head novo → repita a Fase 2 no diff inteiro e o portão completo uma vez.
-4. Mergeie pela estratégia do repositório e **confira o CI no SHA do merge** na
-   main: PR verde não valida a combinação.
+4. Mergeie pela estratégia que o `AGENTS.md` do base manda (squash leva a
+   mensagem do commit em `--subject`/`--body-file`, com as marcas `[unlock:]`)
+   e **confira o CI no SHA do merge** na main: PR verde não valida a combinação.
+   Os outros PRs abertos ficam desatualizados e voltam à Fase 0, item 6.
 5. Não faça deploy nem release no meio de um lote de PRs.
 
 Vários PRs: audite um de cada vez, na ordem explícita. A evidência de um nunca
