@@ -54,8 +54,13 @@ projeto: ela ganha de qualquer padrão daqui. Verifique:
 - **Ramo:** release sai da main, ou de `release/*` atualizado com a main antes
   (rebase se o ramo é só seu; merge se é compartilhado). Release de ramo
   desatualizado publica código velho.
-- **Histórico linear** exigido? Então a main recebe **fast-forward**, não
-  merge nem rebase pelo botão do GitHub.
+- **Main só por PR** (proteção com PR obrigatório, e mais ainda com admin sem
+  bypass)? Então a release tem **dois atos, com o PR no meio**: a versão sobe
+  numa branch `release-vX.Y.Z` e entra por PR como qualquer mudança; a tag vem
+  **depois do merge**, no commit da release na `origin/main`. Com squash o SHA
+  muda: ache o commit pelo assunto, nunca taguei o commit local da branch.
+- **Main aceita push direto com histórico linear?** Então a main recebe
+  **fast-forward**, não merge nem rebase pelo botão do GitHub.
 
 ## Fase 3 — Evidência antes da tag
 
@@ -66,14 +71,18 @@ projeto: ela ganha de qualquer padrão daqui. Verifique:
    sobre o intervalo (`vANTERIOR..HEAD`) antes de cortar. Corrija o que ela
    achar e rode de novo.
 4. **Ordem de publicação** — esta é a regra que mais importa:
-   1. envie o commit da release (`git push origin main`);
-   2. espere o CI **verde naquele SHA exato**:
+   1. o commit da release chega à main (PR mergeado, ou `git push origin main`
+      onde o push direto é permitido);
+   2. espere o CI **verde naquele SHA exato da main**:
       `gh run list --commit <sha>` e `gh run watch <id> --exit-status`.
-      Pendente, pulado ou cancelado não é verde;
-   3. **só então** envie a tag (`git push origin vX.Y.Z`). É ela que dispara o
-      workflow de release.
+      Pendente, pulado ou cancelado não é verde, e o CI do PR não vale pelo da
+      main;
+   3. **só então** crie e envie a tag (`git push origin vX.Y.Z`). É ela que
+      dispara o workflow de release.
 
-   Tag enviada antes do CI é uma versão cujo commit ninguém provou.
+   Tag enviada antes do CI é uma versão cujo commit ninguém provou. CI
+   vermelho no commit da release se corrige com PR e **nova versão de patch**,
+   não com a tag num commit posterior fingindo ser a mesma versão.
 
 ## Fase 4 — Publicar e conferir
 
