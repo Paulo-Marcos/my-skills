@@ -135,9 +135,12 @@ Só depois da Fase 2 limpa.
 
 1. **Worktree descartável**, fora da árvore de trabalho, com hooks desligados:
    ```powershell
-   git worktree add "$env:TEMP\pr-<N>" $HEAD
-   git -C "$env:TEMP\pr-<N>" config core.hooksPath NUL
+   git -c core.hooksPath=NUL worktree add "$env:TEMP\pr-<N>" $HEAD
    ```
+   Hooks desligados **por comando** (`git -c core.hooksPath=NUL …`) em todo
+   git que possa disparar hook nesse worktree. Nunca `git config` nele: sem
+   `--worktree`, grava na config comum do clone e desliga os hooks de todas
+   as sessões (medido; foi assim que o `commit-msg` ficou mudo).
    O worktree nasce sem `.env`, sem `token.json` e sem banco — é o que se quer.
    Dependências: aponte para o ambiente já instalado do projeto (o `.venv` do
    backend; `node_modules` por junction, `mklink /J`, em **cada** pacote Node
