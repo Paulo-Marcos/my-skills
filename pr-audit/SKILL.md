@@ -67,6 +67,8 @@ se a issue veio da mesma fonte.
 **Já houve auditoria aprovada deste PR, e o head mudou?** Veja
 [Head novo depois da aprovação](#head-novo-depois-da-aprovação): rebase limpo
 carrega a aprovação pelo patch-id, e o resto é auditado só no delta.
+**Já houve auditoria reprovada, e o autor corrigiu?** Mesma seção, item 3: só
+o delta desde o head reprovado, conferindo cada achado como fechado.
 
 **Sem PR no GitHub** (branch de chip, worktree, commits locais ainda não
 enviados): o "PR" é um intervalo. `BASE=$(git merge-base origin/main <ramo>)`,
@@ -261,7 +263,8 @@ Diff inteiro mais o código em volta. Cubra:
 ## Head novo depois da aprovação
 
 Um rebase que não muda o que o PR faz não pede auditoria nova; um que muda
-pede auditoria **do que mudou**, não do diff inteiro de novo.
+pede auditoria **do que mudou**, não do diff inteiro de novo. O mesmo vale
+para a correção depois de uma auditoria reprovada (item 3).
 
 **1. Procedência por patch-id.** Compare o conteúdo do head aprovado com o
 novo, cada um contra a sua própria base:
@@ -303,6 +306,24 @@ Com o Guia, `guia audit` imprime esse comando e registra a auditoria como
   travas, `.claude/settings.json` ou dependências; a aprovação anterior não
   foi do dono; ou falta qualquer um dos quatro SHAs.
 
+**3. Depois de uma auditoria com achados.** A primeira auditoria é sempre
+completa. Reprovada, a correção dos achados **não** pede outra auditoria
+completa: o head reprovado já passou pelas Fases 2 a 4 inteiras, e o que falta
+saber é o que a correção mudou. Mesmo modo delta, partindo do head reprovado
+(com o Guia, `guia audit` imprime o range-diff e a lista de achados abertos):
+
+- **Cada achado anterior, um por um:** fechado (com a evidência: linha
+  corrigida, teste novo que falha sem a correção) ou ainda aberto — e aí ele
+  volta ao relatório com a mesma severidade. Achado que some sem evidência não
+  está fechado.
+- **O que a correção tocou além do achado:** mudança em código que já estava
+  ok é dado novo e passa pelo portão hostil como qualquer outro.
+- **Fase 3 no head novo**, como no item 2.
+- **Volte à auditoria completa** nos mesmos casos do item 2 — e quando a
+  correção é grande ou reescreve o PR (o delta passa de metade do diff).
+- Escreva cada achado numa linha `- [SEVERIDADE] caminho:linha — ...`: o Guia
+  guarda essas linhas e as devolve na rodada seguinte.
+
 ## Severidades
 
 | Marca | Quando |
@@ -331,7 +352,7 @@ Achados primeiro, do mais grave ao menos, com `arquivo:linha`:
 
 Portão hostil: limpo | bloqueado por <achado>
 Head auditado: <SHA>
-Modo: completo | enxuto (as três condições, com a evidência de cada) | delta desde <SHA aprovado> (`git range-diff ...`, relatório original: <link>)
+Modo: completo | enxuto (as três condições, com a evidência de cada) | delta desde <SHA aprovado ou reprovado> (`git range-diff ...`, relatório original: <link>; achados anteriores: fechado/aberto, um por um)
 Portão local: <comandos e resultado; no enxuto, os testes tocados e as mutações; ou o que não rodou e por quê>
 CI do GitHub: <jobs e conclusão no SHA auditado, e ressalvas>
 
