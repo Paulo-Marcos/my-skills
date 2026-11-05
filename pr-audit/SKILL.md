@@ -230,9 +230,16 @@ Só depois da Fase 2 limpa. O que roda depende do [modo](#modo-completo-ou-enxut
    prova a correção. Portão ou regra nova (que não tem "antes" para falhar):
    prove por **mutação** — no worktree, introduza de propósito a violação que
    o portão deve pegar, veja-o falhar com a mensagem certa, reverta.
-6. **Desmonte na ordem certa:** remova as junctions (`cmd /c rmdir <junction>`,
-   que apaga só o link) **antes** do `git worktree remove --force` — o `--force`
-   pode entrar na junction e apagar o `node_modules` original.
+6. **Desmonte na ordem certa, conferindo cada passo:** o `git worktree remove`
+   entra na junction e apaga o `node_modules` original de todas as sessões. Em
+   PowerShell: conte os itens de cada pasta-alvo; liste os links com
+   `Get-ChildItem $wt -Recurse -Force -Attributes ReparsePoint`; apague cada um
+   com `[System.IO.Directory]::Delete($link, $false)`, que não segue o alvo;
+   **liste de novo e só continue com zero**; rode o `git worktree remove`; conte
+   os itens outra vez, e a contagem tem de bater. Se sobrar link ou algum passo
+   falhar, pare e relate: deixar a pasta temporária para trás não custa nada.
+   Não use `cmd /c rmdir` chamado do Bash (o caminho convertido já falhou e o
+   remove seguiu em frente), `Remove-Item -Recurse` nem `--force` com link dentro.
 
 No modo completo, CI verde no GitHub é evidência de apoio, não prova — o PR
 pode ter mudado o que o CI roda. No enxuto ele é a prova justamente porque a
