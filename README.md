@@ -47,6 +47,31 @@ Uma cópia antiga com o mesmo nome no destino não é apagada: vai para
 Junction, e não symlink, porque não exige administrador nem Modo de
 Desenvolvedor e funciona para qualquer pasta num disco local.
 
+## Na nuvem: o marketplace
+
+A sessão do Claude Code na nuvem não enxerga o `~\.claude\skills` do PC. Por
+isso este repositório também é um **marketplace de plugins**: o
+`.claude-plugin/marketplace.json` lista um plugin por skill, e o `source` de
+cada um é a própria pasta. Uma pasta com `SKILL.md` na raiz vale como plugin de
+uma skill só, então nada precisa mudar de lugar.
+
+- **Ligar, uma vez:** em claude.ai/customize/plugins, *Add marketplace* com
+  `Paulo-Marcos/my-skills`. O repositório é privado: autorize o app do Claude
+  no GitHub quando o diálogo pedir, e marque *Sync automatically*. Depois,
+  ative os plugins das skills que a nuvem deve ter.
+- **Atualizar:** `git push` na `main`. A sincronização é automática, e cada
+  sessão nova pega a versão do momento em que começa.
+- **Nome:** pelo plugin, a skill aparece como `<skill>:<skill>`
+  (ex.: `pr-audit:pr-audit`).
+- **Sem cópia em dobro no PC:** o claude.ai também sincroniza os plugins para o
+  PC. Skill ativada lá e com junction aqui aparece duas vezes. Escolha uma
+  origem por skill; para editar e testar antes do push, use
+  `claude --plugin-dir C:\DEV\my-skills\<skill>`.
+- **Skill nova:** acrescente a entrada no `marketplace.json`. O `pre-commit`
+  recusa o commit quando uma pasta com `SKILL.md` está fora do manifesto, ou
+  quando o manifesto lista uma pasta que não existe. Valide com
+  `claude plugin validate .`.
+
 ## Skills de terceiros
 
 Vieram de repositórios da comunidade e moravam dentro do gerador-cortes até

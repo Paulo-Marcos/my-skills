@@ -1,0 +1,139 @@
+{
+  "name": "my-skills",
+  "owner": {
+    "name": "Paulo-Marcos"
+  },
+  "metadata": {
+    "description": "Skills de desenvolvimento do Paulo: um plugin por skill, cada um na própria pasta da raiz (SKILL.md na raiz do plugin)."
+  },
+  "plugins": [
+    {
+      "name": "clean-architecture-guardian",
+      "source": "./clean-architecture-guardian"
+    },
+    {
+      "name": "clean-code",
+      "source": "./clean-code"
+    },
+    {
+      "name": "clean-code-review",
+      "source": "./clean-code-review"
+    },
+    {
+      "name": "convention-harvester",
+      "source": "./convention-harvester"
+    },
+    {
+      "name": "conventional-commit-gitmoji",
+      "source": "./conventional-commit-gitmoji"
+    },
+    {
+      "name": "csharp-craft",
+      "source": "./csharp-craft"
+    },
+    {
+      "name": "ddd-implementation",
+      "source": "./ddd-implementation"
+    },
+    {
+      "name": "delivery-report",
+      "source": "./delivery-report"
+    },
+    {
+      "name": "domain-driven-design",
+      "source": "./domain-driven-design"
+    },
+    {
+      "name": "ef-core-data-architect",
+      "source": "./ef-core-data-architect"
+    },
+    {
+      "name": "epic-router",
+      "source": "./epic-router"
+    },
+    {
+      "name": "explica-como-professor",
+      "source": "./explica-como-professor"
+    },
+    {
+      "name": "guia-maestro",
+      "source": "./guia-maestro"
+    },
+    {
+      "name": "kaizen",
+      "source": "./kaizen"
+    },
+    {
+      "name": "open-source-readiness",
+      "source": "./open-source-readiness"
+    },
+    {
+      "name": "pr-audit",
+      "source": "./pr-audit"
+    },
+    {
+      "name": "pr-bump",
+      "source": "./pr-bump"
+    },
+    {
+      "name": "project-diagnostic",
+      "source": "./project-diagnostic"
+    },
+    {
+      "name": "proposal-architect",
+      "source": "./proposal-architect"
+    },
+    {
+      "name": "react-best-practices",
+      "source": "./react-best-practices"
+    },
+    {
+      "name": "react-frontend-engineer",
+      "source": "./react-frontend-engineer"
+    },
+    {
+      "name": "release",
+      "source": "./release"
+    },
+    {
+      "name": "remotion-best-practices",
+      "source": "./remotion-best-practices"
+    },
+    {
+      "name": "security-audit",
+      "source": "./security-audit"
+    },
+    {
+      "name": "senior-frontend",
+      "source": "./senior-frontend"
+    },
+    {
+      "name": "skill-prompt-builder",
+      "source": "./skill-prompt-builder"
+    },
+    {
+      "name": "skill-router",
+      "source": "./skill-router"
+    },
+    {
+      "name": "tdd-dotnet",
+      "source": "./tdd-dotnet"
+    },
+    {
+      "name": "tdd-react",
+      "source": "./tdd-react"
+    },
+    {
+      "name": "ui-skills",
+      "source": "./ui-skills"
+    },
+    {
+      "name": "uncle-bob-craft",
+      "source": "./uncle-bob-craft"
+    },
+    {
+      "name": "ux-usability",
+      "source": "./ux-usability"
+    }
+  ]
+}

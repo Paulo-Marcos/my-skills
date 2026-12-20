@@ -5,6 +5,22 @@
 #
 # Ativar uma vez por clone:  git config core.hooksPath .githooks
 
+# Toda pasta com SKILL.md precisa estar no marketplace, e vice-versa: skill fora
+# do manifesto existe no PC (pela junction) e some na nuvem sem aviso.
+if ! PYTHONUTF8=1 python - <<'PY'
+import json, pathlib, sys
+pastas = {p.parent.name for p in pathlib.Path(".").glob("*/SKILL.md")}
+manifesto = json.loads(pathlib.Path(".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
+listadas = {p["name"] for p in manifesto["plugins"]}
+fora, sobrando = sorted(pastas - listadas), sorted(listadas - pastas)
+if fora or sobrando:
+    print(f"pre-commit: marketplace.json fora de sincronia; faltam {fora}, sobram {sobrando}", file=sys.stderr)
+    sys.exit(1)
+PY
+then
+    exit 1
+fi
+
 validador=$(ls "$HOME"/.claude/plugins/marketplaces/claude-plugins-official/plugins/skill-creator/skills/skill-creator/scripts/quick_validate.py 2>/dev/null | head -n 1)
 if [ -z "$validador" ]; then
     echo "pre-commit: quick_validate.py do skill-creator não encontrado; validação pulada" >&2
