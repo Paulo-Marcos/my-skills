@@ -28,7 +28,7 @@ Da Testing Library — use de cima para baixo; pare no primeiro que serve.
 Por que `getByTestId` é cheiro: se o elemento não tem papel/nome acessível para ser
 encontrado, um leitor de tela também não o encontra. Em vez de adicionar
 `data-testid`, conserte a semântica (use `<button>`, associe `<label htmlFor>`,
-adicione `aria-label`). O teste passa **e** a UI fica acessível (WCAG AA do projeto).
+adicione `aria-label`). O teste passa **e** a UI fica acessível (WCAG AA).
 
 ## Variantes: get / query / find / all
 

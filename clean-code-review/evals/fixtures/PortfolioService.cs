@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Investimentos.Domain
+namespace Portfolio.Domain
 {
     public class PortfolioService
     {

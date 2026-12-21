@@ -65,11 +65,11 @@ paralelo, faça a checagem de overlap:
    abaixo. São coisas complementares: a dependência define a *ordem*; o worktree protege a
    *árvore compartilhada*.
 
-> **Exemplo canônico (mascote).** Um épico "editorial" (tom/estilo) e um épico "naming"
-> (nomes/identificadores) parecem camadas diferentes, mas ambos existem por causa da **mesma
-> preocupação** — a identidade do mascote — e editam os **mesmos arquivos**. Tratá-los como
-> independentes e despachá-los em paralelo foi um erro real: deveriam ter **virado um só épico**
-> (ou ter **dependência inter-épica declarada**). A regra prática: se dois épics só existem
+> **Exemplo canônico (identidade visual).** Um épico "conteúdo" (tom/estilo) e um épico
+> "naming" (nomes/identificadores) parecem camadas diferentes, mas ambos existem por causa da
+> **mesma preocupação** — a identidade visual do produto — e editam os **mesmos arquivos**.
+> Tratá-los como independentes e despachá-los em paralelo é um erro: deveriam **virar um só
+> épico** (ou ter **dependência inter-épica declarada**). A regra prática: se dois épics só existem
 > porque a *mesma coisa* precisa mudar, eles não são camadas independentes.
 
 ## Isolamento de execução (quando despachar como chips concorrentes)
@@ -121,7 +121,7 @@ Exemplo ilustrativo de como mapear (achados fictícios resumidos):
 | Achado (resumo) | Arquivo:linha | Camada | Épico | Skills-base |
 |---|---|---|---|---|
 | Ciclo service→router | services/export.py:788 | backend-arquitetura | E? Backend: fronteira de camadas | clean-architecture-guardian |
-| Router gordo (1500+ linhas) | routers/cortes.py:490 | backend-arquitetura | E? Backend: fronteira de camadas | clean-architecture-guardian |
+| Router gordo (1500+ linhas) | routers/pedidos.py:490 | backend-arquitetura | E? Backend: fronteira de camadas | clean-architecture-guardian |
 | `print` em vez de logger | services/x.py | backend-legibilidade | E? Backend: higiene (dep. do anterior) | clean-code-review |
 | Tipo duplicado entre arquivos | hooks/useX.ts | frontend | E? Frontend: qualidade | react-best-practices, clean-code-review |
 | Sem CI rodando testes | .github/workflows/ | prontidão OSS | E? Prontidão OSS e CI/CD | open-source-readiness |

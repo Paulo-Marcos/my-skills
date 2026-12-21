@@ -36,7 +36,7 @@ Cada skill abaixo roda para **avaliar o projeto**, não para entregar seu artefa
 | `clean-code-review` | Legibilidade (micro) | Onde a legibilidade dói? Nomes, tamanho de função, aninhamento, duplicação, código morto, comentário inútil — com a fonte (capítulo/refactoring). |
 | `open-source-readiness` | Prontidão p/ GitHub | O repo atende ao mínimo (superfície de instalação, CI com testes, README/CHANGELOG/deploy, AGENTS.md/llms.txt)? O que falta? (Só **auditar**, não andaimar arquivos.) |
 | `proposal-architect` | Stack/arquitetura | **Pelo contexto atual do projeto**, a stack/arquitetura/design escolhidos continuam adequados? Há lacuna de ADR, decisão não registrada, ou risco de over/under-engineering? (Avaliar o existente — **não** escrever um ADR novo.) |
-| `conventional-commit-gitmoji` | Histórico de commits | O histórico recente segue o padrão (Conventional Commits + gitmoji, PT imperativo, um commit por funcionalidade, rodapé/citação RN-xx/D-xxx)? Onde desvia? (Avaliar `git log` — **não** criar commit.) |
+| `conventional-commit-gitmoji` | Histórico de commits | O histórico recente segue o padrão (Conventional Commits + gitmoji, imperativo no idioma do repo, um commit por funcionalidade, rodapé/citação RN-xx/D-xxx)? Onde desvia? (Avaliar `git log` — **não** criar commit.) |
 
 ### Como redirecionar as híbridas para avaliação
 - **`proposal-architect`** normalmente gera um ADR. No diagnóstico, peça-lhe para **julgar o

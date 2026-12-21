@@ -58,7 +58,7 @@ Use como lente ao projetar e como pauta ao revisar:
 
 ## 4. Prevenção de erro e ações destrutivas
 
-A heurística #5 em prática (e a regra de UX do projeto):
+A heurística #5 em prática:
 
 - **Valide na origem**: select em vez de texto livre para domínios fechados; máscara e
   tipo de input adequados; limites (qtd > 0, data não futura); maiúsculas automáticas

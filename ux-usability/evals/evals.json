@@ -4,7 +4,7 @@
     {
       "id": 0,
       "name": "construir-tela-carteira",
-      "prompt": "Vou montar a tela \"Carteira\" do meu app de controle de investimentos (Ações). É uma tabela com as posições: cada linha tem o ativo, quantidade, preço médio, preço atual, variação e proventos. Como devo estruturar e nomear essa tela pra ela ficar realmente boa de usar? O que preciso cobrir antes de chamar de pronta?",
+      "prompt": "Vou montar a tela \"Carteira\" do meu app de carteira de investimentos (ações). É uma tabela com as posições: cada linha tem o ativo, quantidade, preço médio, preço atual, variação e proventos. Como devo estruturar e nomear essa tela pra ela ficar realmente boa de usar? O que preciso cobrir antes de chamar de pronta?",
       "expected_output": "Decisões de UX para a tela: nomes de coluna no vocabulário do domínio (Ativo, Preço médio, Variação...), hierarquia (o que domina), os 4 estados (vazio com CTA / carregando skeleton / erro de cotação / sucesso), ganho/perda por cor + sinal + ícone (nunca só cor), números à direita + tabulares + formato R$ pt-BR, badge de posição aberta/fechada, valor de mercado zero com motivo quando sem cotação, e um checklist verificável. Deve delegar implementação React/estética/WCAG às skills certas.",
       "files": []
     },

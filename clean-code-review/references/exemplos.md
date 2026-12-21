@@ -48,8 +48,8 @@ public Money CalculateAveragePrice(IReadOnlyList<Trade> trades)
     return netQuantity.IsZero ? Money.Zero : totalCost / netQuantity;
 }
 ```
-> **Risco:** toca cálculo monetário/Value Object → **arriscado**: confirme contra a
-> planilha (tolerância de centavos) e exija teste antes de aplicar. Delegue a forma
+> **Risco:** toca cálculo monetário/Value Object → **arriscado**: confirme contra
+> casos de referência conhecidos (tolerância de centavos) e exija teste antes de aplicar. Delegue a forma
 > idiomática de `Money`/`Result` a `csharp-craft` e o teste a `tdd-dotnet`.
 
 ## Exemplo 2

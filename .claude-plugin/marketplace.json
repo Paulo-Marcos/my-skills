@@ -4,7 +4,7 @@
     "name": "Paulo-Marcos"
   },
   "metadata": {
-    "description": "Skills de desenvolvimento do Paulo: um plugin por skill, cada um na própria pasta da raiz (SKILL.md na raiz do plugin)."
+    "description": "Skills de desenvolvimento: um plugin por skill, cada um na própria pasta da raiz (SKILL.md na raiz do plugin)."
   },
   "plugins": [
     {

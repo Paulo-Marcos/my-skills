@@ -6,15 +6,15 @@ Fonte: Conventional Commits v1.0.0 (https://www.conventionalcommits.org/en/v1.0.
 
 1. **`!` antes dos dois-pontos** no assunto:
    ```
-   ✨ feat(api)!: remove campo `precoMedioAntigo` da resposta de carteira
+   ✨ feat(api)!: remove campo `totalAntigo` da resposta de pedidos
    ```
 2. **Rodapé `BREAKING CHANGE:`** descrevendo a quebra:
    ```
-   ✨ feat(api)!: altera contrato de /carteira
+   ✨ feat(api)!: altera contrato de /pedidos
 
-   BREAKING CHANGE: o campo `precoMedioAntigo` foi removido; use `precoMedio`.
+   BREAKING CHANGE: o campo `totalAntigo` foi removido; use `total`.
 
-   Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+   Co-Authored-By: Claude <modelo> <noreply@anthropic.com>
    ```
 
 Regras:
@@ -35,11 +35,10 @@ Regras:
   ```
   Refs: #123
   Reviewed-by: Maria
-  Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>
+  Co-Authored-By: Claude <modelo> <noreply@anthropic.com>
   ```
 
-## No MVP deste projeto
-Trabalho em `main`, repo novo, 1 dev. Breaking changes são raros agora, mas quando a
-API/contrato mudar de forma incompatível, marque com `!` + `BREAKING CHANGE:` para que
-o histórico já carregue a informação de versão.
-</content>
+## Em projeto pequeno ou no início
+Mesmo com um só desenvolvedor trabalhando na `main`, quando a API/contrato mudar de
+forma incompatível, marque com `!` + `BREAKING CHANGE:` para que o histórico já
+carregue a informação de versão.

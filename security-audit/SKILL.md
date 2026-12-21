@@ -51,8 +51,8 @@ Escreva antes de procurar:
 - **Escopo:** commit, intervalo ou PR, com SHA; árvore suja ou limpa.
 - **Ativos:** credenciais, dados do usuário, arquivos, execução de código,
   rede, dinheiro (assinaturas, APIs pagas), disponibilidade, histórico.
-- **Atores:** quem usa o app; conteúdo externo (vídeo, transcrição, título,
-  comentário, página); dependência comprometida; contribuidor de PR; outro
+- **Atores:** quem usa o app; conteúdo externo (documento, mídia, transcrição,
+  título, comentário, página); dependência comprometida; contribuidor de PR; outro
   processo na mesma máquina; alguém na rede local.
 - **Pontos de entrada:** HTTP, WebSocket, arquivos lidos, filas, subprocessos,
   chamadas a LLM, navegador automatizado, CI e release.
@@ -129,7 +129,7 @@ que a falha fecha (nega), não abre.
    montada com `shell=True` ou `cmd /c` concatenado); caminho do executável
    resolvido; `timeout`; ambiente herdado limpo de variáveis que mudam o
    comportamento (chaves de API, proxies); encerrar pelo PID, nunca pelo nome.
-2. **Caminho de arquivo:** entrada do usuário (nome de canal, de projeto, de
+2. **Caminho de arquivo:** entrada do usuário (nome de conta, de projeto, de
    arquivo) concatenada em caminho → travessia (`..\`), caminho absoluto,
    nomes reservados do Windows (`CON`, `NUL`), junction/symlink. Normalize e
    confirme que o resultado continua dentro da pasta raiz.
@@ -141,11 +141,11 @@ que a falha fecha (nega), não abre.
    API local. Porta de depuração do Chrome (CDP) exposta dá controle total do
    navegador logado.
 5. **OAuth e sessões:** escopos mínimos; token guardado fora do repositório;
-   renovação e revogação; um canal nunca lendo o token de outro.
+   renovação e revogação; uma conta ou um tenant nunca lendo o token de outro.
 6. **LLM e ferramentas:** texto externo (transcrição, título, comentário,
    página) que entra num prompt é **entrada não confiável**. Se o modelo que o
    recebe tem ferramentas (ler arquivo, rodar comando, navegar), uma instrução
-   escondida no vídeo vira ação na máquina. Verifique: o modelo roda sem
+   escondida no conteúdo vira ação na máquina. Verifique: o modelo roda sem
    ferramentas ou com lista mínima? A saída do modelo é validada antes de
    virar comando, caminho ou SQL?
 7. **Web (frontend):** HTML vindo de dado (`dangerouslySetInnerHTML`), URL de

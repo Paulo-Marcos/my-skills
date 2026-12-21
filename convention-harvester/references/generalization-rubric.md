@@ -12,7 +12,7 @@ A regra continua fazendo sentido sem citar nenhum arquivo, ticket, valor ou nome
 desta conversa? Se você precisa do contexto desta sessão para entendê-la, é local.
 
 - ✅ "Sempre mostre um diff antes de gravar em arquivo de configuração."
-- ❌ "Em `Position.cs`, troque o `decimal(18,2)` por `(18,6)`." — só vale aqui.
+- ❌ "Em `Invoice.cs`, troque o `decimal(18,2)` por `(18,6)`." — só vale aqui.
 
 ### 2. Recorrente
 Você repetiria essa orientação em tarefas futuras quaisquer? Pistas de recorrência:

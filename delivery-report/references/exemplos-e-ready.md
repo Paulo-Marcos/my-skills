@@ -1,7 +1,7 @@
 # Exemplos trabalhados + costura com o `guia:ready`
 
-> Os exemplos vêm de **projetos diferentes** (um .NET com planilha como fonte de
-> verdade, um Python/React com render de vídeo). O formato é o que importa: troque os
+> Os exemplos são **ilustrativos e de projetos diferentes** (um .NET com planilha
+> como fonte de verdade, um React, um Python que gera documentos). O formato é o que importa: troque os
 > comandos pelos do portão do seu projeto e a "planilha" pela fonte de verdade que ele
 > declarar — ou omita a linha, se ele não declara nenhuma.
 
@@ -9,8 +9,8 @@ Profundidade que não precisa estar no `SKILL.md`. Leia quando quiser ver o temp
 preenchido de ponta a ponta, ou na hora de promover o relatório para um `ready`.
 
 ## Índice
-- [Exemplo 1 — backend: cálculo de domínio (preço médio)](#exemplo-1)
-- [Exemplo 2 — frontend: componente/tela (card de posição)](#exemplo-2)
+- [Exemplo 1 — backend: cálculo de domínio (encargos de atraso)](#exemplo-1)
+- [Exemplo 2 — frontend: componente/tela (card de métrica)](#exemplo-2)
 - [Exemplo 3 — externalização em PROD (não-regressão + ação do operador)](#exemplo-3)
 - [Mapa relatório → `guia:ready` (passo a passo)](#mapa-ready)
 - [Caso sem tarefa `.guia` (fallback chat)](#sem-tarefa)
@@ -19,39 +19,40 @@ preenchido de ponta a ponta, ou na hora de promover o relatório para um `ready`
 ---
 
 <a id="exemplo-1"></a>
-## Exemplo 1 — backend .NET: cálculo de domínio (preço médio)
+## Exemplo 1 — backend .NET: cálculo de domínio (encargos de atraso)
 
-Contexto: o agente implementou `AverageCostCalculator` test-first. Há tarefa ativa
-`F-012` ("Cálculo de preço médio de ações"). O relatório anexado ao fim da resposta:
+Contexto: o agente implementou `LateFeeCalculator` test-first. Há tarefa ativa
+`F-NNN` ("Cálculo de encargos de fatura em atraso"). Os IDs de regra abaixo são
+ilustrativos. O relatório anexado ao fim da resposta:
 
 ```markdown
 ## ✅ O que foi feito
-- `AverageCostCalculator.Average()` calcula o preço médio como média ponderada do
-  volume pela quantidade (`backend/src/Domain/Pricing/AverageCostCalculator.cs:18`) · RN-02 / RN-08
-- Bonificação entra com `Amount = 0`: soma quantidade, não altera o custo
-  (`AverageCostCalculator.cs:34`) · RN-15
+- `LateFeeCalculator.Total()` soma multa fixa sobre o valor da fatura e juros
+  diários pro rata pelos dias de atraso (`backend/src/Domain/Billing/LateFeeCalculator.cs:18`) · RN-01 / RN-02
+- Atraso dentro da carência não gera encargo: dias de carência saem da contagem
+  (`LateFeeCalculator.cs:34`) · RN-03
 - **Decisões:** arredondamento monetário fixado em `MidpointRounding.AwayFromZero`
-  (a planilha arredonda "meio para cima"), pinado em teste citando RN-08.
+  (a planilha arredonda "meio para cima"), pinado em teste citando RN-02.
 
 ## 🔍 Como validar
 **Automático (rodei e passou):**
-- `dotnet test --filter "FullyQualifiedName~AverageCost"` → esperado: 7 testes verdes
+- `dotnet test --filter "FullyQualifiedName~LateFee"` → esperado: 7 testes verdes
 **Manual (você confere em uso real):**
-1. Lançar 100 @ 10,00 e 50 @ 13,00 no mesmo ativo → o preço médio exibido deve ser 11,00
-**Cálculo vs. planilha:** `Histórico Ações!F23` = 11,00 (tolerância de centavos)
+1. Fatura de 1.000,00 vencida há 10 dias, sem carência → encargo exibido deve ser 23,33
+**Cálculo vs. planilha:** `Tabela de Cobrança!F23` = 23,33 (tolerância de centavos)
 
-## 📋 Feito vs. faltando — combinado: F-012
-- [x] Preço médio ponderado (compras)
-- [x] Bonificação sem alterar custo (RN-15)
-- [ ] Desdobramento/grupamento ajustando quantidade — próximo passo: teste RED para RN-17
-**Pontos a confirmar:** a planilha trata "compra com taxa" somando a taxa ao custo?
-Não achei a célula que comprova — confirmar antes de implementar RN-09.
-**Próximo passo sugerido:** atacar desdobramento (RN-17) ou fechar F-012 sem ele e abrir issue.
+## 📋 Feito vs. faltando — combinado: F-NNN
+- [x] Multa + juros pro rata
+- [x] Carência sem encargo (RN-03)
+- [ ] Teto de encargo por fatura — próximo passo: teste RED para RN-04
+**Pontos a confirmar:** a planilha aplica juros sobre o valor com multa ou só sobre
+o principal? Não achei a célula que comprova — confirmar antes de implementar RN-05.
+**Próximo passo sugerido:** atacar o teto (RN-04) ou fechar F-NNN sem ele e abrir issue.
 
 ## ↪ Pronto para `ready` (Guia Fluxo)
-summary: "Preço médio ponderado + bonificação (RN-02/08/15)" | file: backend/src/Domain/Pricing/AverageCostCalculator.cs |
-validation: "dotnet test --filter ~AverageCost (7 verdes)" |
-pending: "Desdobramento RN-17 não implementado; confirmar tratamento de taxa de compra (RN-09)"
+summary: "Multa + juros pro rata + carência (RN-01/02/03)" | file: backend/src/Domain/Billing/LateFeeCalculator.cs |
+validation: "dotnet test --filter ~LateFee (7 verdes)" |
+pending: "Teto RN-04 não implementado; confirmar base de cálculo dos juros (RN-05)"
 ```
 
 Por que funciona: cada mudança tem arquivo:linha e RN; valida automático **e**
@@ -61,92 +62,93 @@ dúvida virou "ponto a confirmar" em vez de suposição silenciosa.
 ---
 
 <a id="exemplo-2"></a>
-## Exemplo 2 — frontend: componente/tela (card de posição)
+## Exemplo 2 — frontend: componente/tela (card de métrica)
 
 Contexto: sem tarefa `.guia` ativa (`current-task.json` = `{}`). O combinado veio do
-chat: "fazer o card de posição mostrar lucro/prejuízo por cor + sinal, com estados
-de carregando e erro".
+chat: "fazer o card de métrica mostrar a variação contra o período anterior por cor
++ sinal, com estados de carregando e erro".
 
 ```markdown
 ## ✅ O que foi feito
-- `PositionCard` exibe lucro/prejuízo com cor + sinal (verde `+`, vermelho `−`)
-  (`frontend/src/features/positions/PositionCard.tsx:27`)
+- `MetricCard` exibe a variação com cor + sinal (verde `+`, vermelho `−`)
+  (`frontend/src/features/dashboard/MetricCard.tsx:27`)
 - Estados de carregando (skeleton) e erro (mensagem + retry) cobertos
-  (`PositionCard.tsx:41`) · plano-ux: estados vazio/carregando/erro/sucesso
+  (`MetricCard.tsx:41`) · checklist de UX: estados vazio/carregando/erro/sucesso
 - **Decisões:** sinal/cor não dependem só de cor (acessibilidade WCAG AA) — o `+/−`
   carrega a informação para quem não distingue as cores.
 
 ## 🔍 Como validar
 **Automático (rodei e passou):**
-- `npm run test -- PositionCard` → esperado: 5 testes verdes (sucesso, lucro,
-  prejuízo, carregando, erro)
+- `npm run test -- MetricCard` → esperado: 5 testes verdes (sucesso, alta,
+  queda, carregando, erro)
 **Manual (você confere em uso real):**
-1. Abrir a carteira com um ativo em lucro → card verde com `+R$…`
+1. Abrir o painel com uma métrica em alta → card verde com `+12%`
 2. Forçar erro de rede (DevTools offline) → card mostra erro + botão "Tentar de novo"
 **Cálculo vs. planilha:** n/a (sem número novo; reusa o consolidado já testado)
 
 ## 📋 Feito vs. faltando — combinado: acordado no chat
-- [x] Cor + sinal para ganho/perda
+- [x] Cor + sinal para alta/queda
 - [x] Estados carregando e erro
-- [ ] Estado vazio (carteira sem ativos) — próximo passo: combinar a copy do vazio
+- [ ] Estado vazio (métrica sem dados no período) — próximo passo: combinar a copy do vazio
 **Pontos a confirmar:** o texto do estado de erro ("Tentar de novo") está ok ou
-prefere outro tom? (ux-copy)
-**Próximo passo sugerido:** fechar o estado vazio para completar os 4 estados do plano-ux.
+prefere outro tom?
+**Próximo passo sugerido:** fechar o estado vazio para completar os 4 estados do checklist.
 ```
 
 Note: sem tarefa formal, o "combinado" é o chat, e está rotulado como tal. O número
-financeiro foi reusado, então "Cálculo vs. planilha" virou `n/a` em vez de inventar
-uma conferência.
+foi reusado, então "Cálculo vs. planilha" virou `n/a` em vez de inventar uma
+conferência.
 
 ---
 
 <a id="exemplo-3"></a>
 ## Exemplo 3 — externalização em PROD (não-regressão + ação do operador)
 
-Contexto: tarefa `F-041` ("Genericizar o mascote para publicação no GitHub"). A
-mudança **externaliza** a identidade do mascote do repositório para `instance/`, para
-o app público não trazer o mascote embutido. O risco é regredir a produção — o canal
-real depende do mascote nos overlays. O relatório precisa **provar** que PROD segue
-idêntico **e** listar o que o dono materializa antes de fechar.
+Contexto: tarefa `F-NNN` ("Tirar a marca do cliente do repositório para publicá-lo").
+A mudança **externaliza** a identidade visual (logo, cores, rodapé) do repositório
+para `instance/`, para o código público não trazer a marca embutida. O risco é
+regredir a produção — os documentos gerados dependem da marca. O relatório precisa
+**provar** que PROD segue idêntico **e** listar o que o operador materializa antes
+de fechar.
 
 ```markdown
 ## ✅ O que foi feito
-- Mascote deixa de ser embutido: leitura passa a `instance/channels/<ativo>/editorial/`
-  com fallback vazio quando ausente (`backend/app/channels.py:88`)
-- `public/mascote` vira cache materializado por canal, não asset versionado
-  (`video-renderer/remotion.config.ts:31`)
+- Marca deixa de ser embutida: leitura passa a `instance/tenants/<ativo>/branding.yaml`
+  com fallback neutro quando ausente (`backend/app/tenants.py:88`)
+- `public/branding` vira cache materializado por tenant, não asset versionado
+  (`frontend/vite.config.ts:31`)
 - **Decisões:** identidade fica em `instance/` (sobrevive a `git pull`); o repo público
-  não carrega o mascote, mas PROD continua lendo do canal ativo.
+  não carrega a marca, mas PROD continua lendo do tenant ativo.
 
 ## 🔍 Como validar
 **Automático (rodei e passou):**
-- `pytest tests/test_channels.py -k mascote` → esperado: 4 testes verdes (com e sem `instance/`)
+- `pytest tests/test_tenants.py -k branding` → esperado: 4 testes verdes (com e sem `instance/`)
 **Manual (você confere em uso real):**
-1. Abrir um projeto do canal ativo e renderizar um corte → overlays do mascote presentes
+1. Gerar o PDF de uma fatura do tenant ativo → logo, cores e rodapé presentes
 **Não-regressão em PROD (antes → depois):**
-- Render do corte `abc123` **antes** desta mudança vs. **depois**: mesmos overlays,
-  mesmos frames de mascote — `ffmpeg -i antes.mp4 ... hash` == `depois.mp4` (idêntico).
-- `GET /api/canais/ativo/identidade` → payload igual antes/depois (mesmo handle/nome/crédito).
+- PDF da fatura `abc123` **antes** desta mudança vs. **depois**: mesmo conteúdo
+  renderizado — hash das páginas rasterizadas de `antes.pdf` == `depois.pdf` (idêntico).
+- `GET /api/tenants/ativo/branding` → payload igual antes/depois (mesmo nome/logo/rodapé).
 
-## 📋 Feito vs. faltando — combinado: F-041
-- [x] Leitura do mascote a partir de `instance/` com fallback
-- [x] `public/mascote` como cache (fingerprint invalida por canal)
-- [ ] Onboarding no README para quem clona sem mascote — próximo passo: seção "materializar mascote"
+## 📋 Feito vs. faltando — combinado: F-NNN
+- [x] Leitura da marca a partir de `instance/` com fallback
+- [x] `public/branding` como cache (fingerprint invalida por tenant)
+- [ ] Onboarding no README para quem clona sem marca — próximo passo: seção "materializar a marca"
 **Ações do operador em PROD (antes de concluir):**
-- [ ] Criar `instance/channels/<ativo>/editorial/mascote.yaml` no ambiente real →
-  conferir: `GET /identidade` responde com o mascote correto
-- [ ] Materializar `public/mascote` (rodar o sync do canal ativo) →
-  conferir: um render de teste mostra os overlays; sem isso, o mascote some silenciosamente
-**Pontos a confirmar:** o canal ativo em PROD já tem o `mascote.yaml` versionado em
-`instance/`, ou preciso gerar a partir do backup antes do primeiro render?
-**Próximo passo sugerido:** materializar `instance/` em PROD e rodar um render de fumaça antes do `finish`.
+- [ ] Criar `instance/tenants/<ativo>/branding.yaml` no ambiente real →
+  conferir: `GET /branding` responde com a marca correta
+- [ ] Materializar `public/branding` (rodar o sync do tenant ativo) →
+  conferir: um PDF de teste mostra o logo; sem isso, a marca some silenciosamente
+**Pontos a confirmar:** o tenant ativo em PROD já tem o `branding.yaml` em
+`instance/`, ou preciso gerar a partir do backup antes da primeira fatura?
+**Próximo passo sugerido:** materializar `instance/` em PROD e gerar um PDF de fumaça antes do `finish`.
 ```
 
 Por que funciona: a mudança **remove algo do lugar**, então o "não regrediu" não é
-promessa — há o diff render-antes/render-depois e o payload idêntico. E os passos que
-só o dono executa em produção (`mascote.yaml`, `public/mascote`) estão como `[ ]`
+promessa — há o diff PDF-antes/PDF-depois e o payload idêntico. E os passos que
+só o operador executa em produção (`branding.yaml`, `public/branding`) estão como `[ ]`
 explícitos com *como conferir*, prontos para virar `--pending` — em vez de enterrados
-no corpo, que foi exatamente a lacuna dos épics de externalização.
+no corpo, que é a lacuna mais comum em mudanças de externalização.
 
 ---
 
@@ -165,12 +167,12 @@ O `guia:ready` aceita quatro flags repetíveis. Para promover o relatório:
 Comando montado a partir do Exemplo 1 (id real lido de `current-task.json`):
 
 ```text
-ready F-012 \
-  --summary "Preço médio ponderado + bonificação (RN-02/08/15)" \
-  --file backend/src/Domain/Pricing/AverageCostCalculator.cs \
-  --validation "dotnet test --filter ~AverageCost (7 verdes)" \
-  --pending "Desdobramento RN-17 pendente" \
-  --pending "Confirmar tratamento de taxa de compra (RN-09)"
+ready F-NNN \
+  --summary "Multa + juros pro rata + carência (RN-01/02/03)" \
+  --file backend/src/Domain/Billing/LateFeeCalculator.cs \
+  --validation "dotnet test --filter ~LateFee (7 verdes)" \
+  --pending "Teto RN-04 pendente" \
+  --pending "Confirmar base de cálculo dos juros (RN-05)"
 ```
 
 Lembre: **esta skill não roda `ready`/`finish`**. Ela entrega o conteúdo pronto;
@@ -183,7 +185,7 @@ move o status para *Aguardando validacao*; após o humano validar em uso real,
 <a id="sem-tarefa"></a>
 ## Caso sem tarefa `.guia` (fallback chat)
 
-`current-task.json` vazio (`{}`) é o estado atual do projeto. Nesse caso:
+Quando `current-task.json` está vazio (`{}`) ou não existe:
 - A seção 3 usa "combinado: acordado no chat".
 - A seção 4 (`↪ Pronto para ready`) é **opcional** — inclua só se o usuário sinalizar
   que vai criar/abrir uma tarefa para esta entrega; caso contrário, omita-a para não

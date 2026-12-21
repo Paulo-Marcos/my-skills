@@ -38,9 +38,9 @@ empata entre 3 e 4, pergunte: "preciso que o agente **sempre** siga" (CLAUDE.md)
 ## Destinos — caminhos e como escrever
 
 ### skill-prompt-builder
-- **Arquivo:** `C:\Users\paulo\.claude\skills\skill-prompt-builder\SKILL.md`
-  (lista de **não-negociáveis** dentro de "Assemble the brief") e
-  `references\prompt-anatomy.md` (parte 8, "Process expectations").
+- **Arquivo:** `~/.claude/skills/skill-prompt-builder/SKILL.md` (ou onde a skill
+  estiver instalada) — lista de **não-negociáveis** dentro de "Assemble the brief" — e
+  `references/prompt-anatomy.md` (parte 8, "Process expectations").
 - **Como escrever:** acrescente um bullet à lista de não-negociáveis, na mesma voz
   imperativa e curta dos existentes. Cada brief gerado passa a carregar a regra.
 - **Exemplo de diff:**
@@ -51,17 +51,17 @@ empata entre 3 e 4, pergunte: "preciso que o agente **sempre** siga" (CLAUDE.md)
   ```
 
 ### CLAUDE.md do projeto
-- **Arquivo:** `C:\Users\paulo\OneDrive\DEV\investimentos\CLAUDE.md`.
+- **Arquivo:** `<repo>/CLAUDE.md` do projeto atual.
 - **Como escrever:** encaixe na seção existente certa ("Padrões de código",
   "Padrões de teste", "Como trabalhar" etc.) em vez de criar seção solta. Mantenha
   o arquivo enxuto; referencie docs longas em vez de colar conteúdo.
 - **Cuidado:** não duplique algo que já está lá — isso é `SKIP`, não `ADD`.
 
 ### ~/.claude/CLAUDE.md (global)
-- **Arquivo:** `C:\Users\paulo\.claude\CLAUDE.md`. **Hoje não existe** — se for o
-  destino escolhido e não existir, **crie-o** com um cabeçalho mínimo e a primeira
+- **Arquivo:** `~/.claude/CLAUDE.md`. Se for o destino escolhido e não existir,
+  **crie-o** com um cabeçalho mínimo e a primeira
   regra. Avise o usuário que está criando o arquivo global pela primeira vez.
-- **Como escrever:** preferências pessoais cross-projeto, curtas, em PT. Ex.:
+- **Como escrever:** preferências pessoais cross-projeto, curtas, no idioma do usuário. Ex.:
   ```markdown
   ## Processo (vale para todas as sessões)
   - Antes de gravar em arquivo de configuração, mostre o diff e peça OK.

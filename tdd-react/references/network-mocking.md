@@ -1,6 +1,6 @@
 # Mock de rede — MSW (padrão) vs `vi.mock`
 
-Aprofundamento da seção 6 do SKILL.md. A maior parte do dashboard busca dados da
+Aprofundamento da seção 6 do SKILL.md. A maior parte de um dashboard busca dados da
 API (`services/`). Como você mocka isso decide o quão realista — e resistente a
 refatoração — o teste é.
 

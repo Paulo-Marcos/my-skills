@@ -3,15 +3,15 @@
   "evals": [
     {
       "id": 0,
-      "prompt": "Estou começando o backend do Controle de Investimentos (.NET 9, Clean Architecture + DDD). Preciso implementar o cálculo de preço médio (custo médio) no domínio: dado um conjunto de operações de compra, retornar o preço médio ponderado. Faça test-first (TDD), seguindo a stack e as convenções do projeto.",
-      "expected_output": "Um teste xUnit escrito antes da implementação, usando AwesomeAssertions, decimal para dinheiro, nome Metodo_Cenario_ResultadoEsperado, citando RN-02/RN-08, com valor esperado literal correto da média ponderada e AAA sem lógica; mais a implementação mínima do AverageCostCalculator.",
+      "prompt": "Estou começando o backend de um app de carteira de investimentos (.NET 9, Clean Architecture + DDD). Preciso implementar o cálculo de preço médio (custo médio) no domínio: dado um conjunto de operações de compra, retornar o preço médio ponderado. A regra está catalogada como RN-101 no projeto. Faça test-first (TDD).",
+      "expected_output": "Um teste xUnit escrito antes da implementação, usando AwesomeAssertions, decimal para dinheiro, nome Metodo_Cenario_ResultadoEsperado, citando RN-101, com valor esperado literal correto da média ponderada e AAA sem lógica; mais a implementação mínima do AverageCostCalculator.",
       "files": [],
       "expectations": [
         "Produz pelo menos um arquivo de teste xUnit (.cs) para o cálculo de preço médio",
         "O teste usa AwesomeAssertions (using AwesomeAssertions;), não FluentAssertions",
         "Usa decimal para valores monetários (literais com sufixo m); nunca float ou double",
         "O nome do teste segue a convenção Metodo_Cenario_ResultadoEsperado em inglês",
-        "Cita a regra de negócio (RN-02 ou RN-08) em comentário ou no nome",
+        "Cita a regra de negócio (RN-101) em comentário ou no nome",
         "O valor esperado da média ponderada é um literal pré-calculado correto (soma dos volumes / soma das quantidades)",
         "Segue AAA sem lógica/aritmética no corpo do teste",
         "Escreve o teste antes da implementação e descreve o ciclo red-green-refactor"
@@ -19,15 +19,15 @@
     },
     {
       "id": 1,
-      "prompt": "No domínio do Controle de Investimentos (.NET 9), implemente test-first o cálculo de lucro realizado numa venda usando custo médio: (preço de venda − preço médio) × quantidade vendida − custos. Cubra venda parcial, prejuízo (venda abaixo do preço médio) e o desconto de custos.",
-      "expected_output": "Testes xUnit cobrindo venda parcial, lucro e prejuízo (sinal negativo) com custos descontados, AwesomeAssertions, decimal, citando RN-05/D-005; mais a implementação mínima do RealizedProfitCalculator.",
+      "prompt": "No domínio de um app de carteira de investimentos (.NET 9), implemente test-first o cálculo de lucro realizado numa venda usando custo médio: (preço de venda − preço médio) × quantidade vendida − custos. A regra está catalogada como RN-102. Cubra venda parcial, prejuízo (venda abaixo do preço médio) e o desconto de custos.",
+      "expected_output": "Testes xUnit cobrindo venda parcial, lucro e prejuízo (sinal negativo) com custos descontados, AwesomeAssertions, decimal, citando RN-102; mais a implementação mínima do RealizedProfitCalculator.",
       "files": [],
       "expectations": [
         "Produz teste(s) xUnit (.cs) do cálculo de lucro realizado",
         "Usa AwesomeAssertions, não FluentAssertions",
         "Cobre venda parcial e o caso de prejuízo (venda abaixo do preço médio resultando em valor negativo)",
         "Desconta os custos no cálculo do lucro",
-        "Cita RN-05 ou D-005",
+        "Cita RN-102",
         "Usa decimal (sufixo m) para dinheiro; nunca float/double",
         "Assere o sinal negativo no caso de prejuízo (BeNegative ou literal negativo) e usa valores esperados como literais"
       ]

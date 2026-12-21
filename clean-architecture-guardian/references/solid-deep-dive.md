@@ -203,7 +203,7 @@ de módulos de baixo nível (detalhe/infra); ambos dependem de abstrações, e a
 public class PriceUpdater {                         // alto nível
     private readonly HttpClient _http = new();       // depende do detalhe concreto
     public async Task<decimal> Latest(string ticker) =>
-        decimal.Parse(await _http.GetStringAsync($"https://brapi.dev/...{ticker}"));
+        decimal.Parse(await _http.GetStringAsync($"https://quotes.example.com/...{ticker}"));
 }
 ```
 **Depois — porta no domínio, adaptador na infra:**
@@ -213,7 +213,7 @@ public interface IQuoteProvider { Task<Money> Latest(Ticker ticker); }
 // Application/Domain usa a abstração
 public sealed class PriceUpdater(IQuoteProvider quotes) { /* ... */ }
 // Infrastructure (adaptador): o detalhe concreto vive aqui
-public sealed class BrapiQuoteProvider(HttpClient http) : IQuoteProvider { /* ... */ }
+public sealed class HttpQuoteProvider(HttpClient http) : IQuoteProvider { /* ... */ }
 ```
 
 **Frontend (TS):** a lógica de feature não deve importar `axios`/`fetch`

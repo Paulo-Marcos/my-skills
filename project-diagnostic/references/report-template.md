@@ -60,7 +60,7 @@ lembrando que ESTE diagnóstico não corrige nada>
 ## Exemplo enxuto (ilustrativo)
 
 ```
-# Diagnóstico do projeto — Controle de Investimentos · 2026-06-22
+# Diagnóstico do projeto — Sistema de Pedidos · AAAA-MM-DD
 
 ## Resumo executivo
 Projeto em fase de especificação (docs/), arquitetura bem definida no ADR-0001. Maior risco

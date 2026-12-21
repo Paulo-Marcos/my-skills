@@ -75,17 +75,17 @@ quando ela não se aplica — nunca a preencha com enchimento.
 1. <passo concreto> → esperado: <resultado observável>
 **Não-regressão em PROD (quando a mudança externaliza/remove/move algo):**
 - <saída ANTES> → <saída DEPOIS> — prova de que a produção segue idêntica
-  (ex.: render antes/depois com os mesmos overlays; payload do endpoint idêntico;
-   hash/screenshot igual). Sem esse diff, "não regrediu" é promessa, não prova.
+  (ex.: arquivo gerado antes/depois com o mesmo hash; payload do endpoint idêntico;
+   screenshot igual). Sem esse diff, "não regrediu" é promessa, não prova.
 **Contra a fonte de verdade do domínio (se o projeto tiver):** <referência> = <valor esperado>
 
 ## 📋 Feito vs. faltando — combinado: <F-NNN/I-NNN ativa | "acordado no chat">
 - [x] <item entregue>
 - [ ] <item pendente> — <próximo passo / por que ficou de fora>
-**Ações do operador em PROD (antes de concluir):** passos manuais que só o dono
-executa para não regredir — cada um vira um `--pending` no ready.
+**Ações do operador em PROD (antes de concluir):** passos manuais que só o
+operador do ambiente executa para não regredir — cada um vira um `--pending` no ready.
 - [ ] <ação concreta em PROD> → como conferir que surtiu efeito
-  (ex.: criar `instance/channels/<ativo>/editorial/mascote.yaml`; materializar `public/mascote`)
+  (ex.: criar o arquivo de configuração que saiu do repositório; materializar um cache de assets)
 **Pontos a confirmar:** <dúvida sem evidência na fonte>
 **Próximo passo sugerido:** <a ação mais útil agora>
 **CHANGELOG:** <entrada adicionada em `[Unreleased]` | "projeto não mantém CHANGELOG.md — não aplicável">
@@ -133,7 +133,7 @@ executa para não regredir — cada um vira um `--pending` no ready.
 - **Manual (o usuário confere em uso real):** passos numerados com **resultado
   observável** — abrir a tela X, fazer a ação Y, ver Z aparecer. É o que o `ready` chama de `--pending`.
 - **Não-regressão em PROD:** obrigatória quando a mudança tira algo do lugar —
-  externaliza para `instance/`, remove um default, move um asset. O relatório traz o
+  externaliza para fora do repositório (ex.: `instance/`), remove um default, move um asset. O relatório traz o
   diff de saída **antes → depois** (render, payload, hash, screenshot) provando que a
   produção segue idêntica. Produção idêntica é a **condição de aprovação**, não um
   detalhe; sem o diff é promessa. Mudança que não mexe em PROD → omita a linha.
@@ -146,9 +146,9 @@ executa para não regredir — cada um vira um `--pending` no ready.
 - Primeiro descubra **o combinado** (veja abaixo) e marque cada item `[x]`/`[ ]`.
 - Todo `[ ]` aberto ganha um **próximo passo**. Sem próximo passo, o item é só uma
   reclamação.
-- **Ações do operador em PROD:** todo passo manual que só o dono executa em produção
-  para não regredir (criar `instance/channels/<ativo>/editorial/mascote.yaml`,
-  materializar `public/mascote`, rodar uma migração de dados) vira um item `[ ]` aqui
+- **Ações do operador em PROD:** todo passo manual que só o operador executa em produção
+  para não regredir (criar o arquivo de configuração que saiu do repositório,
+  materializar um cache de assets, rodar uma migração de dados) vira um item `[ ]` aqui
   **e** um `--pending` no ready. Cada um traz *como conferir que surtiu efeito*. Sem
   materializar esses passos, a saída regride em silêncio no ambiente real.
 - **Pontos a confirmar:** toda dúvida sem evidência vira aqui um item explícito —
@@ -171,8 +171,8 @@ A seção 3 compara o entregue contra um escopo. A fonte, nesta ordem:
    projeto usa (D-NNN, F-NNN…), e confronte o entregue com o escopo/critérios da
    tarefa. Em árvore compartilhada o `current-task.json` pode estar desatualizado:
    se a conversa fala de outra tarefa, pergunte ou use o id explícito.
-2. **Fallback: o chat** — se `current-task.json` for `{}` (sem tarefa ativa, que é o
-   use **o que foi acordado nesta conversa** e rotule o combinado como
+2. **Fallback: o chat** — se `current-task.json` for `{}` (sem tarefa ativa) ou não
+   existir, use **o que foi acordado nesta conversa** e rotule o combinado como
    "acordado no chat". A skill funciona standalone, sem Guia Fluxo.
 
 Nunca trave por falta de tarefa formal — sempre há um "combinado" a confrontar.

@@ -8,7 +8,7 @@ na integração — regra de negócio fica nos testes de domínio, que são mais
 - [Por que SQLite in-memory (e não o provider InMemory)](#por-que-sqlite-in-memory-e-não-o-provider-inmemory)
 - [Fábrica + fixture compartilhada](#fábrica--fixture-compartilhada)
 - [Teste de endpoint (sucesso + erros)](#teste-de-endpoint-sucesso--erros)
-- [Trocar o IQuoteProvider real por um stub](#trocar-o-iquoteprovider-real-por-um-stub)
+- [Trocar a porta externa real por um stub](#trocar-a-porta-externa-real-por-um-stub)
 - [Cuidados com paralelismo no xUnit](#cuidados-com-paralelismo-no-xunit)
 
 ## Por que SQLite in-memory (e não o provider InMemory)
@@ -16,7 +16,7 @@ na integração — regra de negócio fica nos testes de domínio, que são mais
 Use **SQLite com `DataSource=:memory:`** (engine relacional real, em memória), não o
 provider `Microsoft.EntityFrameworkCore.InMemory`. O InMemory não aplica FKs,
 unicidade nem transações — passaria testes que falhariam em produção. O SQLite
-in-memory respeita os índices únicos do modelo (`Asset (OwnerId, Ticker)`,
+in-memory respeita os índices únicos do modelo (ex.: `Asset (OwnerId, Ticker)`,
 `Quote (AssetId, Date)`) e a semântica relacional.
 
 ⚠️ A conexão in-memory **só vive enquanto está aberta**. Mantenha **uma** conexão
@@ -96,7 +96,7 @@ public class OperationsEndpointsTests : IClassFixture<ApiFactory>
     [Fact]
     public async Task PostOperation_FutureDate_Returns422()
     {
-        // RN-01 — data não pode ser futura → regra violada = 422 (não 500)
+        // RN-xx — data não pode ser futura → regra violada = 422 (não 500)
         var request = new { type = "Compra", ticker = "PETR4", quantity = 1m,
                             grossAmount = 10.00m, costs = 0m, date = "2999-01-01" };
 
@@ -115,13 +115,13 @@ public class OperationsEndpointsTests : IClassFixture<ApiFactory>
 }
 ```
 
-Mapa de status esperado (do plano-de-testes): payload inválido → **400**;
-recurso inexistente → **404**; regra de negócio violada → **422**; cotação externa
+Mapa de status sugerido (alinhe ao plano de testes do projeto, se houver): payload inválido → **400**;
+recurso inexistente → **404**; regra de negócio violada → **422**; dependência externa
 indisponível → **degrada com fallback, nunca 500**.
 
-## Trocar o IQuoteProvider real por um stub
+## Trocar a porta externa real por um stub
 
-Não bata na brapi em teste. Substitua a porta por um stub determinístico no
+Não bata no serviço externo (aqui, o provedor de cotações) em teste. Substitua a porta por um stub determinístico no
 `ConfigureServices` da fábrica (ou numa fábrica derivada por cenário):
 
 ```csharp

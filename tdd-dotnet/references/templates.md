@@ -1,8 +1,9 @@
 # Templates de teste — backend (.NET / xUnit / AwesomeAssertions / NSubstitute)
 
-Copie e adapte. Todos seguem AAA, valor esperado literal, e citam a `RN-xx`. Nomes
-em inglês na convenção `Metodo_Cenario_ResultadoEsperado`. Substitua tipos/membros
-pelos reais do domínio conforme forem existindo.
+Copie e adapte. Todos seguem AAA, valor esperado literal, e citam a regra de
+negócio de origem (`RN-xx` é o formato de exemplo). Nomes em inglês na convenção
+`Metodo_Cenario_ResultadoEsperado`. O domínio de exemplo é uma carteira de ativos;
+substitua tipos/membros pelos reais do seu domínio.
 
 ## Índice
 - [1. Teste de cálculo de domínio (output-based)](#1-teste-de-cálculo-de-domínio-output-based)
@@ -10,7 +11,7 @@ pelos reais do domínio conforme forem existindo.
 - [3. Teste de Value Object (invariante / guard clause)](#3-teste-de-value-object-invariante--guard-clause)
 - [4. Builder de massa de teste](#4-builder-de-massa-de-teste)
 - [5. Mock da porta `IQuoteProvider` (communication-based)](#5-mock-da-porta-iquoteprovider-communication-based)
-- [6. Cenário de regressão vs planilha](#6-cenário-de-regressão-vs-planilha)
+- [6. Cenário de regressão vs referência](#6-cenário-de-regressão-vs-referência)
 
 ## 1. Teste de cálculo de domínio (output-based)
 
@@ -18,11 +19,11 @@ pelos reais do domínio conforme forem existindo.
 using AwesomeAssertions;
 using Xunit;
 
-namespace Investimentos.Domain.Tests.Pricing;
+namespace App.Domain.Tests.Pricing;
 
 public class RealizedProfitCalculatorTests
 {
-    // RN-05 / D-005 — lucro realizado = (preço de venda − preço médio) × qtd − custos.
+    // RN-xx — lucro realizado = (preço de venda − preço médio) × qtd − custos.
     [Fact]
     public void Realized_PartialSaleAboveAverage_ReturnsProfitNetOfCosts()
     {
@@ -38,7 +39,7 @@ public class RealizedProfitCalculatorTests
         profit.Amount.Should().Be(195.10m);
     }
 
-    // RN-05 — venda abaixo do preço médio gera prejuízo (sinal negativo).
+    // RN-xx — venda abaixo do preço médio gera prejuízo (sinal negativo).
     [Fact]
     public void Realized_SaleBelowAverage_ReturnsLoss()
     {
@@ -93,7 +94,7 @@ using Xunit;
 
 public class TickerTests
 {
-    // RN-32 — ticker é normalizado em MAIÚSCULO.
+    // RN-xx — ticker é normalizado em MAIÚSCULO.
     [Fact]
     public void Create_LowercaseInput_NormalizesToUppercase()
     {
@@ -125,11 +126,11 @@ public class TickerTests
 ## 4. Builder de massa de teste
 
 Centraliza a criação de objetos com defaults sensatos e overrides fluentes. Mora
-num projeto/pasta compartilhado (ex.: `Investimentos.TestCommon`). Reduz ruído nos
+num projeto/pasta compartilhado (ex.: `App.TestCommon`). Reduz ruído nos
 testes e evita repetição.
 
 ```csharp
-namespace Investimentos.TestCommon.Builders;
+namespace App.TestCommon.Builders;
 
 public sealed class OperationBuilder
 {
@@ -158,7 +159,7 @@ public sealed class OperationBuilder
 ## 5. Mock da porta `IQuoteProvider` (communication-based)
 
 Único lugar onde mock é correto — dependência out-of-process. Cobre sucesso e o
-**fallback** ao último preço (RN-11 / D-002).
+**fallback** ao último preço.
 
 ```csharp
 using AwesomeAssertions;
@@ -167,7 +168,7 @@ using Xunit;
 
 public class MarketValueServiceTests
 {
-    // RN-11 / RN-13 — valor de mercado = preço atual × quantidade.
+    // RN-xx — valor de mercado = preço atual × quantidade.
     [Fact]
     public async Task MarketValue_WithFreshQuote_UsesQuotePrice()
     {
@@ -185,7 +186,7 @@ public class MarketValueServiceTests
         await quotes.Received(1).GetLatestAsync(Arg.Any<Ticker>(), Arg.Any<CancellationToken>());
     }
 
-    // D-002 — fonte indisponível (timeout/429) → fallback ao último preço conhecido.
+    // Fonte indisponível (timeout/429) → fallback ao último preço conhecido.
     [Fact]
     public async Task MarketValue_WhenProviderFails_FallsBackToLastKnownPrice()
     {
@@ -205,10 +206,11 @@ public class MarketValueServiceTests
 > Matchers (`Arg.Any<>`, `Arg.Is<>`) só valem dentro de `Returns`/`Received`/`When`.
 > Usados soltos, corrompem asserções seguintes.
 
-## 6. Cenário de regressão vs planilha
+## 6. Cenário de regressão vs referência
 
 O teste "fonte da verdade": um ativo com 2 compras + 1 venda parcial + bonificação,
-com resultado conferido **contra o Excel** (tolerância de centavos).
+com resultado conferido **contra a referência** — a planilha ou o sistema legado que
+o domínio substitui (tolerância de centavos).
 
 ```csharp
 using AwesomeAssertions;
@@ -216,8 +218,8 @@ using Xunit;
 
 public class PortfolioRegressionTests
 {
-    // Cenário de referência derivado da planilha (RN-02/05/07/08/17).
-    // Esperados conferidos manualmente no Excel — tolerância de 1 centavo.
+    // Cenário de referência derivado da planilha de origem (cite as RN-xx envolvidas).
+    // Esperados conferidos manualmente na planilha — tolerância de 1 centavo.
     [Fact]
     public void Consolidate_ReferenceScenario_MatchesSpreadsheetWithinOneCent()
     {

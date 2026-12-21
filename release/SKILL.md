@@ -50,7 +50,7 @@ projeto: ela ganha de qualquer padrão daqui. Verifique:
 
 - **Script próprio** (`bin\release.ps1`, `bin/release`, `make release`)? Use-o
   — ele carrega as regras locais (cópias da versão, travas, portão). Rode
-  primeiro o modo de só conferir, se houver (`-Verificar`).
+  primeiro o modo de só conferir, se houver (ex.: `-WhatIf`, `--dry-run`).
 - **Ramo:** release sai da main, ou de `release/*` atualizado com a main antes
   (rebase se o ramo é só seu; merge se é compartilhado). Release de ramo
   desatualizado publica código velho.
@@ -121,4 +121,4 @@ commit). Depois do push, não há volta limpa — por isso a Fase 3.
 
 ---
 Método inspirado na `release` de Fabio Akita (akitaonrails/my-skills); texto
-próprio, com a ordem de publicação e as lições dos ensaios do gerador-cortes.
+próprio, com a ordem de publicação e as lições de ensaios de release reais.

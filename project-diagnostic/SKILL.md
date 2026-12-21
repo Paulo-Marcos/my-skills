@@ -4,18 +4,17 @@ description: >-
   Skill ORQUESTRADORA que roda um diagnóstico geral do projeto acionando, em
   paralelo, as skills genéricas/transversais já existentes (skill-router,
   clean-architecture-guardian, clean-code-review, open-source-readiness,
-  proposal-architect, conventional-commit-gitmoji) — cada uma em ÂNGULO DE
-  AVALIAÇÃO (read-only): o que está adequado, o que melhorar, que problemas
-  existem — e consolida tudo num relatório único (arquivo + resumo no chat). NÃO
-  implementa, NÃO refatora, NÃO cria commit/ADR; só avalia o projeto. Trabalha em
-  DUAS FASES: primeiro PLANEJA e APRESENTA a lista de skills e PEDE CONFIRMAÇÃO;
-  só depois EXECUTA. Use SEMPRE que o usuário pedir "rodar diagnóstico do
-  projeto", "checkup/check-up geral", "auditoria geral", "passar as skills (genéricas)
-  no projeto", "o que está pendente/saudável aqui", "raio-x do repositório", "como
-  está meu projeto" — mesmo sem dizer "diagnóstico". NÃO use para rodar UMA skill
-  isolada, nem para implementar/corrigir/refatorar/commitar (aí use a skill
-  específica). Diferente de skill-router (que mapeia/audita a ATIVAÇÃO das skills);
-  esta EXECUTA as skills para avaliar o PROJETO.
+  proposal-architect, conventional-commit-gitmoji) em ÂNGULO DE AVALIAÇÃO
+  (read-only): o que está adequado, o que melhorar, que problemas existem — e
+  consolida num relatório único (arquivo + resumo no chat). NÃO implementa, NÃO
+  refatora, NÃO cria commit/ADR. Trabalha em DUAS FASES: PLANEJA a lista de
+  skills e PEDE CONFIRMAÇÃO; só depois EXECUTA. Use SEMPRE que o usuário pedir
+  "rodar diagnóstico do projeto", "checkup geral", "auditoria geral", "passar as
+  skills no projeto", "o que está pendente/saudável aqui", "raio-x do
+  repositório", "como está meu projeto" — mesmo sem dizer "diagnóstico". NÃO use
+  para rodar UMA skill isolada nem para implementar/corrigir/commitar (use a
+  skill específica). Diferente de skill-router (que audita a ATIVAÇÃO das
+  skills); esta EXECUTA as skills para avaliar o PROJETO.
 ---
 
 # project-diagnostic — Diagnóstico orquestrado do projeto
@@ -43,7 +42,7 @@ skills disparam** (e não avaliar o projeto), use `skill-router`.
 
 O usuário precisa **ver e ajustar** o conjunto antes do gasto de um fan-out de subagentes, e
 a auto-detecção pode errar. Por isso **nunca execute direto**: primeiro monte o plano,
-apresente-o, e **só prossiga após o "ok"**. Isso também é a regra de UX do projeto (confirmar
+apresente-o, e **só prossiga após o "ok"**. É a regra geral de UX para agentes (confirmar
 antes de ações custosas/que produzem artefato).
 
 ---
@@ -167,7 +166,7 @@ chat traz só: estado geral em 1 parágrafo, os 3–5 itens mais urgentes, e o c
 5. **Segurança.** Nunca leia/exponha/versiona segredos, `.env`, tokens, chaves ou dados
    reais (planilhas/dumps/fixtures sensíveis); o relatório não transcreve esses conteúdos.
    Se o projeto declarar caminhos sensíveis (ex.: no `CLAUDE.md`/`.gitignore`), respeite-os.
-6. **Saída em português**; identificadores/nomes de skill em inglês.
+6. **Saída na língua do usuário**; identificadores/nomes de skill em inglês.
 
 ## Checklist antes de entregar
 - [ ] Inventário lido do frontmatter (não só do listing).

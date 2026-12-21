@@ -5,8 +5,8 @@ or cancels) and, on accept, the **Chip** (`spawn_task`) that actually does the w
 
 ## The synthesis gate (per demand)
 
-Before creating any Chip, present this compact synthesis in Portuguese and **wait**
-for "aceitar" or "cancelar":
+Before creating any Chip, present this compact synthesis in the developer's language
+and **wait** for "aceitar" or "cancelar" (accept / cancel):
 
 ```
 ### Demanda <n> da Onda <w> — <título imperativo>
@@ -127,9 +127,10 @@ has no such tool, skip this check.
 
 ## Commit standard
 Follow the `conventional-commit-gitmoji` skill for the full message rules
-(Conventional Commits + gitmoji before the type, imperative pt-BR, one commit per
-functionality, selective staging when the stage mixes subjects, `Co-Authored-By:`
-footer). In short: `<emoji> <type>(<D-NNN>): <imperative pt-BR description>`.
+(Conventional Commits + gitmoji before the type, imperative mood in the project's
+commit language, one commit per functionality, selective staging when the stage
+mixes subjects, `Co-Authored-By:` footer). In short:
+`<emoji> <type>(<D-NNN>): <imperative description>`.
 
 **Commit atomically by pathspec — this is defense-in-depth, not a substitute for
 the Isolation section above.** Even inside your own worktree, or on a shared

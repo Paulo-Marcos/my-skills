@@ -69,7 +69,7 @@ Todas estáveis salvo nota. Use quando couber:
 
 - **Server Components / Server Actions (`"use server"`)** — recurso estável, mas as APIs
   de RSC voltadas a bundler **não seguem semver**; frameworks fixam uma versão do React.
-  Em um **Vite SPA** (o default deste projeto), **RSC não é o caminho** — não introduza
+  Em um **Vite SPA** (o default desta skill), **RSC não é o caminho** — não introduza
   Server Components sem migrar para um framework que os suporte (Next.js etc.) e sem
   decisão arquitetural explícita. Mantenha o data fetching no cliente com TanStack Query.
 - **Suspense para dados** funciona com `use()` + `<Suspense>`, mas a recomendação oficial

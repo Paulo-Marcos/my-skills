@@ -1,7 +1,7 @@
 #!/bin/sh
 # Valida o frontmatter de toda skill alterada antes do commit: nome, descrição
-# até 1024 caracteres, chaves permitidas. Duas skills passaram do limite sem
-# ninguém ver até rodar o validador à mão (D-779 no gerador-cortes).
+# até 1024 caracteres, chaves permitidas. Sem ele, skill acima
+# do limite só aparece quando alguém roda o validador à mão.
 #
 # Ativar uma vez por clone:  git config core.hooksPath .githooks
 

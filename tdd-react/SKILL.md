@@ -1,27 +1,23 @@
 ---
 name: tdd-react
-paths:
-  - "frontend/**/*.tsx"
-  - "frontend/**/*.test.tsx"
-  - "frontend/**/*.spec.tsx"
 description: >-
-  Dirige implementação test-first (TDD red-green-refactor) no frontend React +
-  TypeScript (Vite) do projeto Controle de Investimentos. Escreve o teste de
+  Dirige implementação test-first (TDD red-green-refactor) em frontends React +
+  TypeScript (Vite). Escreve o teste de
   comportamento que FALHA antes do componente/hook, testando o que o usuário vê e
   faz (não estado interno nem CSS), com Vitest + React Testing Library +
   user-event. Aplica a prioridade de queries por acessibilidade (getByRole em
   primeiro, getByTestId como último recurso), cobre os 4 estados (vazio/carregando/
   erro/sucesso), valida formulários que previnem erro, mocka rede com MSW e testa
   dinheiro/percentual por cor+sinal sem assertar CSS. Use SEMPRE que for implementar
-  ou alterar um componente, hook, formulário, tela, card de carteira ou dashboard no
-  frontend React deste projeto — mesmo que o usuário não diga "TDD" ou "teste" — e
+  ou alterar um componente, hook, formulário, tela, card ou dashboard num
+  frontend React — mesmo que o usuário não diga "TDD" ou "teste" — e
   quando pedirem "escreva o teste antes", "cubra esse componente", "teste esse
   formulário", "garanta os estados de loading/erro", "testar o fetch" ou "teste de
   acessibilidade do componente". NÃO use para testes de backend .NET/C# (use
   tdd-dotnet).
 ---
 
-# tdd-react — TDD no frontend React/TS (Controle de Investimentos)
+# tdd-react — TDD no frontend React/TS
 
 Esta skill **conduz** a implementação test-first na UI. Ela decide o que testar
 primeiro (o comportamento que o usuário observa), como consultar o DOM (por
@@ -35,8 +31,8 @@ E a filosofia de quantidade — o **Testing Trophy**: *escreva testes; não muit
 na maioria de integração* (componentes reais conectados, não unidades isoladas).
 
 ## Quando usar
-Implementar/alterar: componente, hook, formulário com validação, tela (carteira,
-dashboard), card de ativo, badge de ganho/perda, estados de lista, integração com a
+Implementar/alterar: componente, hook, formulário com validação, tela (lista,
+dashboard), card, badge de ganho/perda, estados de lista, integração com a
 API via `services/`. Também quando pedirem cobertura, "teste antes", testar os 4
 estados, validação, fetch, ou acessibilidade do componente.
 
@@ -75,15 +71,15 @@ contrato real com o usuário.
 ```bash
 npx vitest                       # watch mode
 npx vitest run                   # uma passada (CI)
-npx vitest run src/features/wallet   # um alvo
+npx vitest run src/features/<feature>   # um alvo
 npx vitest run --coverage        # cobertura (v8) — consequência, não meta
 ```
 
 ## 2. A regra que rege tudo: consulte por acessibilidade
 
 Use esta escada de queries, **de cima para baixo**. Chegar ao `getByTestId` é
-sinal de problema de **acessibilidade**, não limitação do teste (e o projeto exige
-WCAG AA) — então o teste vira um forçador de a11y.
+sinal de problema de **acessibilidade**, não limitação do teste (e WCAG AA é o
+piso usual) — então o teste vira um forçador de a11y.
 
 1. **Acessível a todos:** `getByRole` (preferido, com a opção `name`) →
    `getByLabelText` (campos de formulário) → `getByPlaceholderText` → `getByText`
@@ -123,7 +119,7 @@ await user.click(screen.getByRole('button', { name: /salvar/i }));
 - Não chame `cleanup` manualmente (é automático). Não adicione `role`/`aria-*`/
   `data-testid` que o HTML semântico já dá.
 
-## 5. UI financeira: estados, validação e dinheiro
+## 5. UI com dados: estados, validação e dinheiro
 
 - **Os 4 estados, cada um com teste:** *vazio* (dados vazios → copy de estado
   vazio), *carregando* (afford. de loading, ex. `findByRole('status')` ou texto
@@ -140,7 +136,7 @@ await user.click(screen.getByRole('button', { name: /salvar/i }));
 - ⚠️ **Gotcha do espaço não-quebrável:** `Intl.NumberFormat` emite NBSP (U+00A0) e,
   em ICU novo, narrow-NBSP (U+202F) entre símbolo/dígitos e antes do `%`. Um
   `toHaveTextContent('R$ 1.234,56')` com espaço comum **falha**. Use regex com `\s`
-  ou normalize o espaço. **Fixe o locale `pt-BR`** nos testes para formatação
+  ou normalize o espaço. **Fixe o locale** (ex.: `pt-BR`) nos testes para formatação
   determinística no CI.
 
 ## 6. Rede: MSW-first, `vi.mock` no caso barato

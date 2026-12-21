@@ -21,10 +21,10 @@ de maior valor.
 ### 1. [🔴] Domínio acoplado a detalhe de infraestrutura
 - **Local:** `Domain/PriceUpdater.cs:14`
 - **Princípio/regra:** DIP / direção de camada
-- **Problema:** o domínio instancia `HttpClient` e conhece a URL da brapi. A seta
+- **Problema:** o domínio instancia `HttpClient` e conhece a URL da API de cotações. A seta
   aponta para fora; o domínio deixa de ser testável e fica preso ao detalhe.
 - **Correção:** definir a porta `IQuoteProvider` no domínio, injetá-la, e mover o
-  `HttpClient`/brapi para um adaptador na Infrastructure.
+  `HttpClient`/URL da API para um adaptador na Infrastructure.
   ```csharp
   // Domain
   public interface IQuoteProvider { Task<Money> Latest(Ticker t); }

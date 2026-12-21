@@ -43,8 +43,9 @@ Clean Code para um limite de complexidade ciclomática (não é dele).
 - **Smell idiomático que é de outra skill:** "tipar melhor" (record/struct/nullable,
   `Result` vs exceção), alocação/`async`, validação segura → `csharp-craft`.
   Aqui você só nomeia o smell de legibilidade (nome, tamanho, duplicação).
-- **Domínio do projeto:** `decimal` para dinheiro/quantidade; Value Objects
-  `Money`/`Quantity`/`Ticker`/`Percentage` (citar regra do `CLAUDE.md` como fonte).
+- **Convenção do projeto:** se o projeto fixa `decimal` para dinheiro/quantidade
+  ou Value Objects para conceitos de domínio (ex.: `Money`/`Quantity`), cite a
+  regra do `CLAUDE.md`/ADR como fonte.
 
 ## TypeScript / React
 

@@ -6,7 +6,7 @@
 
 ---
 
-**Usuário:** vamos implementar o cálculo de preço médio. mas antes — toda vez que
+**Usuário:** vamos implementar o cálculo de juros da fatura. mas antes — toda vez que
 você for mexer num cálculo financeiro, escreve o teste que falha primeiro, não
 quero código sem teste.
 
@@ -14,7 +14,7 @@ quero código sem teste.
 
 *(implementa)*
 
-**Usuário:** boa. ah, e nessa função `CalculateAverage` aqui usa `decimal` não
+**Usuário:** boa. ah, e nessa função `CalculateInterest` aqui usa `decimal` não
 `double`, dinheiro nunca em float.
 
 **Assistente:** Corrigido para `decimal`.

@@ -1,6 +1,6 @@
 # my-skills
 
-As skills de **desenvolvimento** do Paulo: como trabalhar, revisar, testar,
+Skills de **desenvolvimento**: como trabalhar, revisar, testar,
 entregar. Valem para qualquer projeto, então moram aqui, e não dentro de cada
 repositório.
 
@@ -16,7 +16,7 @@ estrutura só, e a versão que vale é a do GitHub:
 github.com/Paulo-Marcos/my-skills (main)
   ├─ claude.ai → sessões na nuvem               pr-audit:pr-audit
   └─ instalar.ps1 → Claude Code no PC           pr-audit:pr-audit
-C:\DEV\my-skills\<skill> ──junction── ~\.agents\skills\<skill>  (Antigravity, Codex e afins)
+<repo>\<skill> ──junction── ~\.agents\skills\<skill>  (Antigravity, Codex e afins)
 ```
 
 O histórico do git mostra por que cada regra entrou — cada linha de skill
@@ -45,7 +45,7 @@ powershell -ExecutionPolicy Bypass -File instalar.ps1
 
 - **Editou uma skill:** commit, `git push` e rode o `instalar.ps1` de novo; a
   sessão nova pega a versão. Para testar antes do push, carregue a pasta numa
-  sessão só: `claude --plugin-dir C:\DEV\my-skills\<skill>`.
+  sessão só: `claude --plugin-dir <repo>\<skill>`.
 - **Skill nova:** crie a pasta com `SKILL.md` e a entrada no
   `marketplace.json`. O `pre-commit` recusa o commit quando os dois divergem.
 - Cópia antiga com o mesmo nome em `~\.agents\skills` não é apagada: vai para
@@ -74,9 +74,8 @@ plugins ativados na conta do claude.ai.
 
 ## Skills de terceiros
 
-Vieram de repositórios da comunidade e moravam dentro do gerador-cortes até
-28/09/2026 (D-775). O `source:` no frontmatter de cada `SKILL.md` aponta a
-origem; ao atualizar, compare com ela antes.
+Vieram de repositórios da comunidade. O `metadata.source` (ou `author`) no
+frontmatter de cada `SKILL.md` aponta a origem; ao atualizar, compare com ela antes.
 
 | Skill | Origem |
 |---|---|

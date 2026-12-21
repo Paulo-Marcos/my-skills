@@ -2,23 +2,19 @@
 name: convention-harvester
 description: >-
   Retrospectiva de fim de sessão que transforma orientações ad-hoc dadas no chat
-  em convenções padronizadas e roteadas para o lar certo. Lê A CONVERSA ATUAL,
-  detecta preferências/regras que o usuário expressou de passagem (ex.: "sempre
-  recomendar melhorias", "dar feedback ao final", "citar a origem", "confirmar
-  antes de ação destrutiva"), mantém só as GENERALIZÁVEIS (válidas para a maioria
-  das tarefas/skills, descartando o que é específico de uma tarefa), confere se
-  já não estão codificadas, e PROPÕE item a item — com diff e a citação literal
-  da frase de origem — a inclusão no destino certo (skill-prompt-builder,
-  CLAUDE.md do projeto, ~/.claude/CLAUDE.md global, ou ai-memory). Nunca escreve
+  em convenções roteadas para o lar certo. Lê A CONVERSA ATUAL, detecta
+  preferências/regras ditas de passagem (ex.: "citar a origem", "confirmar
+  antes de ação destrutiva"), mantém só as GENERALIZÁVEIS, confere se já não
+  estão codificadas e PROPÕE item a item — com diff e a citação literal da
+  frase de origem — a inclusão no destino certo (skill-prompt-builder,
+  CLAUDE.md do projeto, ~/.claude/CLAUDE.md global ou ai-memory). Nunca escreve
   sem aprovação por item. Use SEMPRE que o usuário disser "revisar o que
-  conversamos e padronizar", "extrair convenções/aprendizados deste chat", "o que
-  daqui vira padrão/regra", "transforma esse feedback recorrente em regra", ao
-  fechar uma sessão em que deu várias orientações de processo, ou ao invocar
-  /convention-harvester. Dispara mesmo sem as palavras "convenção" ou
-  "retrospectiva". NÃO use para feedback específico de uma única tarefa/arquivo
-  (isso é one-off, não vira regra), para consolidar memória rotineira (o
-  ai-memory já faz isso nos hooks), nem para criar/otimizar uma skill (use
-  skill-creator / skill-prompt-builder).
+  conversamos e padronizar", "extrair convenções deste chat", "o que daqui vira
+  padrão/regra", "transforma esse feedback recorrente em regra", ou ao fechar
+  uma sessão com várias orientações de processo — mesmo sem dizer "convenção".
+  NÃO use para feedback de uma única tarefa/arquivo (one-off), para consolidar
+  memória rotineira (o ai-memory faz nos hooks), nem para criar/otimizar uma
+  skill (use skill-creator / skill-prompt-builder).
 ---
 
 # Convention Harvester

@@ -65,20 +65,20 @@ Cada contexto deve conter, no mínimo:
 **Exemplo (chore de backend-arquitetura):**
 
 ```
---context "Quebrar ciclo service->router: ExportService importa _executar_deteccao_segmentos
-de routers/cortes.py (export.py:788) -> dependencia invertida. Acao: mover a funcao para
-services/deteccao_segmentos.py; router chama de la. Fonte: docs/diagnostico/diagnostico-2026-06-23.md
+--context "Quebrar ciclo service->router: ExportService importa _calcular_totais
+de routers/pedidos.py (export.py:788) -> dependencia invertida. Acao: mover a funcao para
+services/calculo_totais.py; router chama de la. Fonte: docs/diagnostico/diagnostico-AAAA-MM-DD.md
 (clean-architecture-guardian, achado #1). Skills-base: clean-architecture-guardian, uncle-bob-craft."
 ```
 
 **Exemplo (chore de REMOÇÃO — com estratégia anti-regressão):**
 
 ```
---context "Genericizar a identidade do mascote fora do codigo do produto: remover referencias
-hardcoded ao mascote atual em X/Y. Fonte: docs/diagnostico/diagnostico-2026-06-23.md (achado #7).
+--context "Genericizar a identidade visual fora do codigo do produto: remover referencias
+hardcoded a marca atual em X/Y. Fonte: docs/diagnostico/diagnostico-AAAA-MM-DD.md (achado #7).
 Skills-base: clean-code-review. Estrategia nao-regressao PROD: manter a identidade canonica em
 instance/ (sobrevive ao pull); fallback quando ausente; versionar um exemplo neutro no repo;
-validar a saida do render antes/depois (a marca do canal ativo continua aparecendo)."
+validar o documento gerado antes/depois (a marca do tenant ativo continua aparecendo)."
 ```
 
 ## Dependências em 2 passos (capturar id → amarrar → conferir)
@@ -111,8 +111,9 @@ mk(){ $G "$1" "$2" --under "$3" --status backlog --origin "$ORIG" \
        --context "$4" 2>&1 | grep -oE 'D-[0-9]+' | head -1; }   # captura o id REAL do stdout
 
 # passo 1 — criar, capturando ids (nunca presuma o próximo número):
-A=$(mk chore "Quebrar ciclo service->router"   E-001 "<ctx ... Skills-base: ...>")
-B=$(mk chore "Fatiar router extraindo service" E-001 "<ctx ... Skills-base: ...>")
+EPIC=E-NNN   # o id do épico capturado na criação dele
+A=$(mk chore "Quebrar ciclo service->router"   "$EPIC" "<ctx ... Skills-base: ...>")
+B=$(mk chore "Fatiar router extraindo service" "$EPIC" "<ctx ... Skills-base: ...>")
 
 # passo 2 — amarrar por id capturado:
 $G depends add "$B" --on "$A"     # B depende de A (mesmo arquivo/região)

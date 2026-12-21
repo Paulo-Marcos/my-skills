@@ -4,7 +4,7 @@ Mesma ideia do guia de C#: a fronteira de camada só fica **garantida** quando u
 teste falha o build ao inverter a seta. Em Python a ferramenta é o
 **import-linter** (`pip install import-linter`, CLI `lint-imports`): ele lê o grafo
 de imports do pacote e confere contratos declarados no `pyproject.toml`.
-Exemplo abaixo tirado de um backend FastAPI real (import-linter 2.15, set/2026).
+Exemplo para um backend FastAPI (conferido com import-linter 2.15).
 
 ## Os três tipos de contrato que resolvem quase tudo
 
@@ -33,8 +33,8 @@ name = "routers -> services -> infrastructure -> domain"
 type = "layers"
 layers = ["app.routers", "app.services", "app.infrastructure", "app.domain"]
 ignore_imports = [
-    # Dívida conhecida: cada item com a demanda que vai quitá-la.
-    "app.infrastructure.fila_ia -> app.services.tarefas_ativas",
+    # Dívida conhecida: cada item com o ticket que vai quitá-la.
+    "app.infrastructure.job_queue -> app.services.active_jobs",
 ]
 ```
 

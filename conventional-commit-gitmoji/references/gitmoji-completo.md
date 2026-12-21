@@ -36,8 +36,7 @@ Continue usando um tipo Conventional válido — o emoji específico é decoraç
 | Merge de branches | 🔀 | `:twisted_rightwards_arrows:` | `chore` |
 
 ## Notas
-- Emoji unicode (✨) vs shortcode (`:sparkles:`): este projeto usa **unicode** no
+- Emoji unicode (✨) vs shortcode (`:sparkles:`): esta skill usa **unicode** no
   assunto (renderiza em qualquer cliente git). O shortcode só renderiza no GitHub e em
   ferramentas que o convertem — fica aqui como referência.
 - **Um emoji só** por commit. Emoji duplicado ou múltiplo é erro de formatação.
-</content>

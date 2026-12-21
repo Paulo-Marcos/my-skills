@@ -4,15 +4,15 @@ description: >-
   Audita um repositório contra "o mínimo" de um projeto open source na era das LLMs
   (os 3 pilares de Fabio Akita — superfície de instalação, CI com testes, e
   README/CHANGELOG/deploy padronizado) e ANDAIMA os artefatos faltantes com
-  templates prontos (ci.yml, release.yml, bin/deploy, CHANGELOG, AGENTS.md, configs
-  de empacotamento). Use SEMPRE que o usuário quiser publicar, profissionalizar ou
+  templates prontos (ci.yml, release.yml, bin/deploy, CHANGELOG, AGENTS.md,
+  empacotamento). Use SEMPRE que o usuário quiser publicar, profissionalizar ou
   preparar um projeto para o GitHub/release; perguntar "está pronto para o GitHub?",
   "o que falta no meu open source?", "como distribuir/instalar isso?", "configurar
   CI/release/empacotamento/deploy", ou "tornar o repo legível para agentes/LLM
   (AGENTS.md, llms.txt)"; ou citar o artigo de Akita "boas práticas open source com
-  LLM — o mínimo". Dispara mesmo sem as palavras "open source" — basta o contexto ser
-  prontidão de repositório para outras pessoas instalarem e contribuírem. Agnóstica de
-  stack (Rust, .NET, Node, Ruby, Go, Python): detecta a stack e adapta os comandos.
+  LLM — o mínimo". Dispara mesmo sem as palavras "open source": basta o contexto ser
+  outras pessoas instalarem e contribuírem. Agnóstica de stack: detecta e adapta os
+  comandos.
   NÃO use para escrever a lógica de negócio do app, nem para revisão de código/arquitetura
   interna (isso é clean-architecture/clean-code).
 ---

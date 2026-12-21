@@ -23,10 +23,10 @@ decida a operação:
 
 Antes de propor, varra os lares relevantes ao tipo do candidato:
 
-- `C:\Users\paulo\.claude\skills\skill-prompt-builder\SKILL.md` e
-  `references\*.md` — para DNA de brief.
-- `C:\Users\paulo\OneDrive\DEV\investimentos\CLAUDE.md` — regra de projeto.
-- `C:\Users\paulo\.claude\CLAUDE.md` (se existir) — preferência global.
+- `~/.claude/skills/skill-prompt-builder/SKILL.md` e
+  `references/*.md` (ou onde a skill estiver instalada) — para DNA de brief.
+- `<repo>/CLAUDE.md` do projeto atual — regra de projeto.
+- `~/.claude/CLAUDE.md` (se existir) — preferência global.
 - `ai-memory` via `memory_query` — `_rules/` e afins.
 
 Compare por **significado**, não por string exata: "cite a fonte" e "toda regra
@@ -35,7 +35,8 @@ cita sua origem (RN-xx)" são o mesmo — `SKIP`.
 ## Ledger de decisões (memória de aceites e rejeições)
 
 Mantenha um registro leve em
-`C:\Users\paulo\.claude\skills\convention-harvester\state\decisions-ledger.json`
+`~/.claude/skills/convention-harvester/state/decisions-ledger.json` (ou a pasta
+`state/` ao lado deste SKILL.md, onde a skill estiver instalada)
 (crie a pasta `state/` na primeira escrita). Cada entrada:
 
 ```json
@@ -46,7 +47,7 @@ Mantenha um registro leve em
   "decision": "accepted",            // accepted | rejected
   "reason": "",                       // motivo, quando rejected
   "quote": "sempre me mostra o diff antes de salvar",
-  "date": "2026-06-21"
+  "date": "AAAA-MM-DD"
 }
 ```
 

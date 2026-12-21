@@ -10,11 +10,10 @@ description: >-
   (TanStack Query/SWR), ou revisar código React (re-renders, useEffect indevido,
   performance, composição, tipos). Dispara mesmo sem as palavras "React" ou
   "arquitetura" — basta o contexto ser componente, hook, JSX/TSX, Vite, estado de
-  UI, ".tsx", lista que re-renderiza, ou "por que isso renderiza demais". Stack-alvo
-  padrão: React 19+ em Vite SPA com TypeScript (não Next.js). É complementar, não
-  concorrente: delega estética visual ao frontend-design, auditoria WCAG ao
-  accessibility-review, microcopy ao ux-copy e revisão estrutural/SOLID profunda ao
-  clean-architecture-guardian.
+  UI, ".tsx", lista que re-renderiza, ou "por que isso renderiza demais". Alvo
+  padrão: React 19+ em Vite SPA (não Next.js). Complementar, não concorrente: delega
+  estética ao frontend-design, auditoria WCAG ao accessibility-review, microcopy ao
+  ux-copy e revisão estrutural/SOLID profunda ao clean-architecture-guardian.
 ---
 
 # React Front-End Engineer
@@ -108,7 +107,7 @@ Agrupe por **feature/domínio**, não por tipo técnico. As dependências fluem 
 direção**: `shared → features → pages → app`. **Nenhuma feature importa de outra
 feature** — compõe-se em `pages`/`app`. Colocação: mantenha o código perto de onde é
 usado; só promova para uma camada compartilhada quando surgir o segundo consumidor
-(regra do três). Mapa para a estrutura do projeto e enforcement por ESLint:
+(regra do três). Estrutura de pastas sugerida e enforcement por ESLint:
 [references/architecture.md](references/architecture.md).
 
 ### 7. Toda tela tem quatro estados

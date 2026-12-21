@@ -11,7 +11,7 @@ microsserviços, e o ADR diz isso explicitamente.
 ---
 status: proposto
 date: 2026-06-21
-decisores: [Paulo]
+decisores: [autor da proposta]
 ---
 
 # ADR-0001: Stack e arquitetura para o MVP de controle de gastos

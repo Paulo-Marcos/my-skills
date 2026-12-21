@@ -1,9 +1,8 @@
 ---
 name: ui-skills
 description: "Opinionated, evolving constraints to guide agents when building interfaces"
-risk: safe
-source: "https://github.com/ibelick/ui-skills"
-date_added: "2026-02-27"
+metadata:
+  source: "https://github.com/ibelick/ui-skills"
 ---
 
 # Ui Skills

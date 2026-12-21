@@ -4,7 +4,7 @@ using MyApp.Infrastructure.Persistence; // EF DbContext
 
 namespace MyApp.Domain.Quotes;
 
-// "Serviço de domínio" que atualiza o preço de uma posição a partir da brapi.
+// "Serviço de domínio" que atualiza o preço de uma posição a partir de uma API de cotações.
 public class PriceService
 {
     private readonly HttpClient _http = new HttpClient();
@@ -19,7 +19,7 @@ public class PriceService
     {
         // busca a cotação
         var json = await _http.GetStringAsync(
-            $"https://brapi.dev/api/quote/{ticker}?token=" + Environment.GetEnvironmentVariable("BRAPI_TOKEN"));
+            $"https://quotes.example.com/api/quote/{ticker}?token=" + Environment.GetEnvironmentVariable("QUOTES_API_TOKEN"));
         using var doc = JsonDocument.Parse(json);
         var price = doc.RootElement.GetProperty("results")[0].GetProperty("regularMarketPrice").GetDecimal();
 

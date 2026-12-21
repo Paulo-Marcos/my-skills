@@ -23,9 +23,9 @@ tropeço com evidência e o transforma em algo que impede a repetição sem
 depender de alguém lembrar.
 
 A lição central, aprendida do jeito difícil: **regra que o agente confere
-sozinho e declara "ok" não funciona.** Um portão de qualidade que perguntava
-ao agente se os arquivos estavam pequenos teve 557 respostas "ok" enquanto 61
-arquivos passavam do limite. Por isso a escada abaixo começa pela máquina.
+sozinho e declara "ok" não funciona.** Um portão de qualidade que pergunta ao
+agente se os arquivos estão pequenos colhe "ok" em massa enquanto dezenas de
+arquivos passam do limite. Por isso a escada abaixo começa pela máquina.
 
 ## 1. Colher os tropeços (só com evidência)
 
@@ -45,7 +45,7 @@ diga isso e pare. Não invente lição para ter o que entregar.
 ## 2. Causa raiz, não sintoma
 
 Para cada tropeço, pergunte "por que isso foi possível?" até chegar numa causa
-que se possa **fechar**. Exemplo real:
+que se possa **fechar**. Exemplo:
 
 > Sintoma: a lista de exceções do pyright reprovaria no CI.
 > Por quê? Foi medida num `.venv` desatualizado.
@@ -65,11 +65,11 @@ alguém lembrar:
 | 1 | **Portão automático**: teste, lint, CI, hook, `deny` de permissão | a violação é detectável por máquina — sempre a primeira opção |
 | 2 | **Ferramenta ou script** que faz do jeito certo por padrão | o erro vem de um passo manual repetido |
 | 3 | **Rule por pasta ou AGENTS.md** do projeto | regra do projeto que a máquina não pega; entra na seção de armadilhas |
-| 4 | **Skill global** (`C:\DEV\my-skills`) | vale para qualquer projeto; commit com o porquê |
+| 4 | **Skill global** (o repositório de skills do usuário) | vale para qualquer projeto; commit com o porquê |
 | 5 | **Memória** (ai-memory ou memória do agente) | fato ou contexto, não regra de comportamento |
 
 Se o remédio de degrau 1 ou 2 é grande demais para agora, vira **demanda no
-backlog** (`guia chore`/`feature`) com a causa raiz no contexto — e a regra
+backlog** (ex.: `guia chore`/`feature`, ou o tracker do projeto) com a causa raiz no contexto — e a regra
 escrita (degrau 3–5) entra já, como ponte até lá.
 
 Antes de propor, procure se a lição já está escrita em algum desses lares.

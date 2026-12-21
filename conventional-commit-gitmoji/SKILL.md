@@ -46,7 +46,7 @@ Regras da linha de assunto:
   não "adicionado"/"adicionando"/"Adiciona").
 - Sem ponto final. Resumo ≤ 72 caracteres (idealmente ≤ 50).
 - Escopo entre parênteses é **opcional** mas recomendado: um substantivo curto da área
-  tocada (`dominio`, `api`, `ui`, `cotacao`, `infra`, `docs`, `ci`).
+  tocada (`dominio`, `api`, `ui`, `frete`, `infra`, `docs`, `ci`).
 
 > **Compatibilidade com validadores:** o emoji antes do tipo é seguro para o git e
 > para o GitHub. Só quebra Conventional Commits *estrito* (ex.: `commitlint` com a
@@ -89,12 +89,13 @@ emoji canônico da tabela acima — consistência > variedade.
 ## Lock de arquivos do repositório (se existir) — checar ANTES de montar a mensagem
 
 Antes de decidir tipo/emoji/mensagem, verifique se o repositório documenta um
-mecanismo de **lock de arquivos protegidos** (ex.: `.guia/locks/registry.yaml` +
-`bin/check-lock.py`, ou equivalente citado no `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING.md`
-do projeto). Se existir, rode a checagem sobre os arquivos que serão commitados:
+mecanismo de **lock de arquivos protegidos** (ex.: o registro de travas do Guia Fluxo
+em `.guia/locks/registry.yaml` com o verificador que o projeto expõe, ou equivalente
+citado no `CLAUDE.md`/`AGENTS.md`/`CONTRIBUTING.md` do projeto). Se existir, rode a
+checagem sobre os arquivos que serão commitados, com o comando que o projeto documenta:
 
 ```powershell
-python bin/check-lock.py check <arquivo1> <arquivo2> ...
+python <verificador-de-travas> check <arquivo1> <arquivo2> ...
 ```
 
 Se algum arquivo estiver **travado** e não houver uma marca de unlock já combinada
@@ -140,8 +141,8 @@ git commit -- caminho/exato/A.cs caminho/exato/B.cs -m "✨ feat(x): ..."
 
 O `-- <caminhos>` no `commit` é cinto-e-suspensório: commita **apenas** aqueles caminhos,
 ignorando o que mais estiver no index. Prefira essa forma sempre que a árvore não estiver
-limpa. Sob **execução concorrente** (várias sessões/chips no mesmo índice) isto deixa de
-ser higiene e vira inegociável — veja [§ Concorrência](#concorrência-árvore-git-compartilhada-por-várias-sessõeschips).
+limpa. Sob **execução concorrente** (várias sessões/agentes no mesmo índice) isto deixa de
+ser higiene e vira inegociável — veja [§ Concorrência](#concorrência-árvore-git-compartilhada-por-várias-sessõesagentes).
 
 ### Sinais de que o stage tem MAIS de uma funcionalidade (gatilho de bloqueio)
 - Mistura de **tipos**: arquivos de uma feature nova **junto com** uma correção de bug
@@ -162,7 +163,7 @@ Quando os sinais acima aparecem, **não execute o commit**. Em vez disso:
 1. **Pare e exponha os grupos.** Liste os conjuntos de arquivos por intenção, cada um
    com o tipo e a mensagem que receberia. Ex.:
    - Grupo 1 — `✨ feat(dominio): adiciona value object Money` → `Domain/Money.cs`, `tests/MoneyTests.cs`
-   - Grupo 2 — `🐛 fix(api): corrige cálculo de posição zerada` → `Api/PositionController.cs`
+   - Grupo 2 — `🐛 fix(api): corrige total de pedido sem itens` → `Api/OrderController.cs`
 2. **Proponha a sequência de commits** (a ordem importa: teste antes da impl em TDD;
    fix/refactor que a feature depende vem antes).
 3. **Dê os comandos de staging seletivo** para isolar cada grupo — sempre por
@@ -173,18 +174,18 @@ Quando os sinais acima aparecem, **não execute o commit**. Em vez disso:
    git add -- Domain/Money.cs tests/MoneyTests.cs
    git commit -- Domain/Money.cs tests/MoneyTests.cs -m "✨ feat(dominio): adiciona value object Money"
    # grupo 2
-   git add -- Api/PositionController.cs
-   git commit -- Api/PositionController.cs -m "🐛 fix(api): corrige cálculo de posição zerada"
+   git add -- Api/OrderController.cs
+   git commit -- Api/OrderController.cs -m "🐛 fix(api): corrige total de pedido sem itens"
    ```
    Quando a separação é dentro do **mesmo arquivo**, use `git add -p` (staging por
    trecho) e explique os hunks.
 4. **Só prossiga após a escolha do usuário.** Esse bloqueio é o padrão — não commite
    tudo junto "para adiantar".
 
-### Concorrência: árvore git compartilhada por várias sessões/chips
+### Concorrência: árvore git compartilhada por várias sessões/agentes
 
-Quando **outra sessão, chip ou processo** pode estar mexendo na **mesma árvore
-git** (ex.: chips paralelos, worktree compartilhada, engine de fluxo rodando em
+Quando **outra sessão, agente ou processo** pode estar mexendo na **mesma árvore
+git** (ex.: agentes em paralelo, worktree compartilhada, engine de fluxo rodando em
 background), o stage **não é seu** — o índice é global e outro processo pode ter
 deixado arquivos staged que não são seus. Aqui `git commit` sem pathspec e
 `git add -A` **quebram** "um commit por funcionalidade": varrem tudo que estiver
@@ -233,7 +234,7 @@ um plano de commits em `docs/`) e **aplique-as**:
 Commit com corpo + rodapé em PowerShell — use **um arquivo de mensagem** ou múltiplos
 `-m` (evite here-strings problemáticos):
 ```powershell
-git commit -m "✨ feat(dominio): implementa preço médio" -m "Calcula custo médio ponderado. Origem: RN-02." -m "Co-Authored-By: Claude <modelo> <noreply@anthropic.com>"
+git commit -m "✨ feat(dominio): implementa desconto progressivo" -m "Aplica faixas de desconto por quantidade. Origem: RN-xx." -m "Co-Authored-By: Claude <modelo> <noreply@anthropic.com>"
 ```
 
 ## Checklist antes de efetivar o commit
@@ -248,10 +249,10 @@ git commit -m "✨ feat(dominio): implementa preço médio" -m "Calcula custo m�
 
 **Bom:**
 ```
-✨ feat(cotacao): adiciona fallback ao último preço conhecido
+✨ feat(frete): adiciona fallback à última tabela de frete conhecida
 
-Quando a brapi não retorna cotação do dia, usa o último preço persistido.
-Origem: RN-18.
+Quando o serviço de frete não responde, usa a última tabela persistida.
+Origem: RN-xx.
 
 Co-Authored-By: Claude <modelo> <noreply@anthropic.com>
 ```
@@ -260,11 +261,11 @@ Co-Authored-By: Claude <modelo> <noreply@anthropic.com>
 **Ruim → corrigido:**
 - `feat: Added new dashboard and fixed login bug` →
   ❌ inglês, sem emoji, particípio, **duas intenções**. Vira **dois** commits:
-  `✨ feat(ui): adiciona dashboard de carteira` e `🐛 fix(api): corrige login com sessão expirada`.
+  `✨ feat(ui): adiciona painel de pedidos` e `🐛 fix(api): corrige login com sessão expirada`.
 - `🐛 fix: varias melhorias` → ❌ vago, sem escopo, plural genérico. →
-  `🐛 fix(dominio): corrige arredondamento do lucro realizado` (origem: RN-05).
+  `🐛 fix(dominio): corrige arredondamento do total com desconto` (origem: RN-xx).
 - `✨✨ feat(api):endpoints` → ❌ emoji duplicado, sem espaço após `:`. →
-  `✨ feat(api): adiciona endpoints de operações`.
+  `✨ feat(api): adiciona endpoints de pedidos`.
 
 ## Arquivos de referência (leia sob demanda)
 - [references/gitmoji-completo.md](references/gitmoji-completo.md) — tabela gitmoji

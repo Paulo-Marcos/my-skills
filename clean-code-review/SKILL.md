@@ -54,8 +54,8 @@ você dispara.
 
 ## O loop de operação
 
-1. **Contextualize.** Se houver projeto, leia `CLAUDE.md`, `docs/adr/` e
-   `docs/01-especificacao/` para não brigar com convenção já decidida (ver
+1. **Contextualize.** Se houver projeto, leia `CLAUDE.md`, `docs/adr/` e a
+   especificação do projeto para não brigar com convenção já decidida (ver
    *Consciência de projeto*). Identifique a linguagem para citar o guia certo.
 2. **Mapeie os achados.** Passe as lentes de craft (abaixo) na ordem do código.
    Cada achado nasce com severidade + `arquivo:linha` + princípio citado.
@@ -189,18 +189,18 @@ Registre o que foi **aplicado** — o rastro é parte da entrega.
 - **Sempre:** um resumo no chat, em tabela: `arquivo:linha · o que mudou ·
   refactoring · fonte · risco`.
 - **Quando a revisão for relevante/grande:** ofereça gravar em
-  `docs/revisao-clean-code.md` (append, com data) no espírito do
-  `decisoes-e-escopo.md` do projeto. Pergunte antes de criar/escrever o arquivo.
+  `docs/revisao-clean-code.md` (append, com data), no espírito do registro de
+  decisões do projeto, se houver. Pergunte antes de criar/escrever o arquivo.
 
 ## Consciência de projeto
 
 Genérico por padrão; afinado ao projeto quando ele existe.
 
-- **Leia o que já foi decidido** (`CLAUDE.md`, ADRs, `decisoes-e-escopo.md`,
-  `modelo-de-dados.md`) e **não re-sinalize convenção intencional** (ex.: inglês
-  no código / português em UI e docs; Value Objects para `Money`/`Quantity`/
-  `Ticker`/`Percentage`; `decimal` para dinheiro; cálculos como serviços de
-  domínio testados). Citar a regra do projeto vale como fonte.
+- **Leia o que já foi decidido** (`CLAUDE.md`, ADRs, registro de decisões,
+  modelo de dados) e **não re-sinalize convenção intencional** (ex.: um idioma no
+  código e outro na UI e nos docs; Value Objects para conceitos como `Money`/
+  `Quantity`; `decimal` para dinheiro; cálculos como serviços de domínio
+  testados). Citar a regra do projeto vale como fonte.
 - **Defira formatação pura ao linter/formatter** (indentação, aspas, ordem de
   imports, comprimento de linha): aponte uma vez e sugira o tool (`dotnet format`,
   ESLint/Prettier), não vire um nitpick de cada linha.

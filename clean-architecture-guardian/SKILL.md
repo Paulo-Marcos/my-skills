@@ -1,28 +1,20 @@
 ---
 name: clean-architecture-guardian
 description: >-
-  Guardião de Clean Architecture e SOLID: revisa, audita e melhora código para
-  garantir que as camadas e a direção de dependência sejam respeitadas (domínio
-  puro, dependências apontando para dentro), que cada um dos 5 princípios SOLID
-  seja cumprido, que classes/funções tenham responsabilidade única, sejam
-  pequenas e abertas a extensão, e que o design pattern certo — e não
-  overengineering — resolva o problema. Use SEMPRE que estiver escrevendo,
-  editando ou revisando código e quiser validar a arquitetura, OU quando o
-  usuário pedir para revisar, auditar, criticar ou refatorar código, apontar
-  violação de camada/acoplamento, avaliar SRP/OCP/LSP/ISP/DIP, escolher um
-  padrão de projeto, ou melhorar a estrutura — em backend C#/.NET ou
-  Python/FastAPI e frontend React/TypeScript (núcleo agnóstico de linguagem). Cada achado sai com
-  severidade, arquivo:linha, princípio violado e correção concreta; em pontos
-  críticos pesquisa na web e apresenta trade-offs. Dispara mesmo sem as palavras
-  "Clean Architecture" ou "SOLID" — basta o contexto ser qualidade estrutural,
-  isolamento de camadas, acoplamento, coesão, responsabilidade única ou escolha
-  de padrão. Esta é a lente MACRO (arquitetura/estrutura): NÃO use para revisão
-  de Clean Code no nível micro — legibilidade, nomes, tamanho de função, code
-  smells e refactorings nomeados (use clean-code-review); nem para modelar blocos
-  táticos de DDD do zero (use ddd-implementation), modelagem de banco/EF Core (use
-  ef-core-data-architect), profundidade idiomática de C#/.NET (use csharp-craft),
-  implementação React/estado/data-fetching (use react-frontend-engineer) ou
-  escolher a stack/arquitetura inicial num ADR (use proposal-architect).
+  Guardião de Clean Architecture e SOLID (lente MACRO): revisa, audita e melhora
+  código para que camadas e direção de dependência sejam respeitadas (domínio
+  puro, setas para dentro), os 5 princípios SOLID se cumpram e o design pattern
+  certo — não overengineering — resolva o problema. Use SEMPRE ao escrever,
+  editar ou revisar código e quiser validar a arquitetura, ou quando pedirem
+  para auditar/refatorar, apontar violação de camada ou acoplamento, avaliar
+  SRP/OCP/LSP/ISP/DIP ou escolher um padrão — backend C#/.NET ou Python/FastAPI
+  e frontend React/TS. Achado com severidade, arquivo:linha, princípio e
+  correção; em ponto crítico pesquisa e mostra trade-offs. Dispara mesmo sem
+  "Clean Architecture"/"SOLID". NÃO use para Clean Code micro — nomes, tamanho
+  de função, smells (clean-code-review); blocos táticos de DDD
+  (ddd-implementation); banco/EF Core (ef-core-data-architect); idiomático C#
+  (csharp-craft); estado/data-fetching React (react-frontend-engineer); stack
+  inicial/ADR (proposal-architect).
 ---
 
 # Clean Architecture Guardian

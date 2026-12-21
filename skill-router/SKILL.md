@@ -67,7 +67,7 @@ inventar.
 3. **Toda recomendação cita evidência.** Cada achado aponta o arquivo/campo e o texto exato
    (a `description` fraca, o `skillOverride`, etc.). Sem evidência → marque como "ponto a
    confirmar", não afirme.
-4. **Saída em português** (docs/UI); identificadores e nomes de skill em inglês.
+4. **Saída na língua do usuário** (docs/UI); identificadores e nomes de skill em inglês.
 
 ## Fundação compartilhada (rode antes de qualquer modo)
 

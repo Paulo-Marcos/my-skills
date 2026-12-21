@@ -1,7 +1,7 @@
-# Princípios — por que os testes deste backend são assim
+# Princípios — por que os testes do backend são assim
 
 Aprofundamento do que o SKILL.md aplica. Baseado em Khorikov (*Unit Testing:
-Principles, Practices, and Patterns*) e adaptado ao domínio financeiro do projeto.
+Principles, Practices, and Patterns*) e adaptado a domínios com cálculo financeiro.
 
 ## Índice
 - [Os 4 pilares de um bom teste](#os-4-pilares-de-um-bom-teste)
@@ -37,9 +37,9 @@ de integração.
 Ranqueados por qualidade (resistência a refatoração):
 
 - **Output-based** *(o melhor — use para os cálculos)*. Chama uma função pura e
-  assere o **retorno**. Só é possível com código sem efeito colateral. Preço médio,
-  lucro realizado, posição e consolidado **devem** ser funções puras sobre Value
-  Objects — daí este estilo se aplica diretamente. Zero acoplamento a internals.
+  assere o **retorno**. Só é possível com código sem efeito colateral. Cálculos de
+  domínio (no exemplo: preço médio, lucro realizado, posição) **devem** ser funções
+  puras sobre Value Objects — daí este estilo se aplica diretamente. Zero acoplamento a internals.
 - **State-based** *(segundo melhor)*. Executa uma operação e assere o **estado
   resultante** do objeto. Use para agregados que mudam de estado (ex.: uma
   `Position` depois de aplicar uma operação).
@@ -54,8 +54,8 @@ que ele deveria ser uma função pura recebendo dados, não buscando dados.
 
 ## Política de mock: só out-of-process
 
-**Mocke apenas dependências que saem do processo.** Neste projeto, isso é
-essencialmente o `IQuoteProvider` (adaptador brapi — rede). Tudo o mais —
+**Mocke apenas dependências que saem do processo.** No exemplo, isso é
+essencialmente o `IQuoteProvider` (adaptador de um provedor de cotações — rede). Tudo o mais —
 Value Objects, serviços de domínio, agregados, colaboradores in-process — entra
 no teste como **objeto real**.
 
@@ -75,18 +75,19 @@ var calc = Substitute.For<AverageCostCalculator>();   // ❌ use o real
 
 ## Convenção de nomes (e a alternativa comportamental)
 
-**Padrão do projeto** (doc `docs/01-especificacao/plano-de-testes.md`):
-`Metodo_Cenario_ResultadoEsperado`, em **inglês** (é código), com a `RN-xx` citada
-no comentário do teste. Ex.: `Average_TwoBuysAtDifferentPrices_ReturnsWeightedAverage`.
-**Honre essa convenção** — o projeto manda.
+**Padrão sugerido** (salvo se o projeto já definir outro, no plano de testes ou nas
+instruções do agente): `Metodo_Cenario_ResultadoEsperado`, em **inglês** (é código),
+com a regra de negócio de origem (ex.: `RN-xx`) citada no comentário do teste. Ex.:
+`Average_TwoBuysAtDifferentPrices_ReturnsWeightedAverage`. **Honre a convenção do
+projeto** — o projeto manda.
 
 **Alternativa documentada (Khorikov).** Khorikov argumenta que `Metodo_Cenario_
 ResultadoEsperado` acopla o nome ao código e foca no *como*. A alternativa é nomear
 em frase comum descrevendo o **comportamento** ao especialista de domínio, sem o
 nome do método: `Weighted_average_cost_after_two_buys_at_different_prices`. É uma
 escolha de estilo válida; se um dia o projeto quiser revisar a convenção, registre
-em `decisoes-e-escopo.md` (D-xxx) e atualize o `CLAUDE.md`. Até lá, siga o padrão
-do projeto. (Fonte: <https://enterprisecraftsmanship.com/posts/you-naming-tests-wrong/>)
+a decisão (ADR ou registro de decisões do projeto) e atualize as instruções do
+agente (`CLAUDE.md`/`AGENTS.md`). Até lá, siga o padrão do projeto. (Fonte: <https://enterprisecraftsmanship.com/posts/you-naming-tests-wrong/>)
 
 Em ambos os casos vale: **sem lógica no nome nem no corpo**, AAA, e valor esperado
 como literal.
@@ -94,7 +95,7 @@ como literal.
 ## Licenciamento: AwesomeAssertions vs FluentAssertions
 
 O **FluentAssertions v8 (jan/2025) passou a exigir licença comercial paga**
-(~US$130/dev/ano) para uso comercial. Decisão do projeto: usar **AwesomeAssertions**
+(~US$130/dev/ano) para uso comercial. Recomendação: usar **AwesomeAssertions**
 — fork comunitário **Apache-2.0**, gratuito, API praticamente idêntica.
 
 - Pacote NuGet: `AwesomeAssertions` (v9.x).

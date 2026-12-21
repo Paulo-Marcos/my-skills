@@ -105,9 +105,8 @@ funciona; estado o mais perto possível de onde é usado (colocação reduz re-r
    de **rastrear mudanças no tempo** (devtools/time-travel, persistência, undo/redo).
    Abramov: *"não use Redux até ter problemas com React puro."*
 
-⚠️ No app de investimentos (single-user, MVP), espere ficar nos degraus 1–3 + TanStack
-Query para quase tudo. Subir para 4/5 exige gatilho medido (regra do projeto: evitar
-overengineering).
+⚠️ Num app pequeno (single-user, MVP), espere ficar nos degraus 1–3 + TanStack
+Query para quase tudo. Subir para 4/5 exige gatilho medido (evite overengineering).
 
 ## 5. Context: o que é e o que não é
 
@@ -154,7 +153,7 @@ navegável por voltar/avançar**: filtros, paginação, busca, aba ativa, ordena
   resolvido.
 - Tipe as respostas e **infira pra baixo** para type-safety ponta a ponta.
 
-No projeto, lembre-se: **dinheiro vem formatado/preciso do backend**; o front nunca faz
+Lembre-se: **dinheiro vem formatado/preciso do backend**; o front nunca faz
 aritmética de ponto flutuante com valores monetários — exibe via `Intl.NumberFormat` ou
 a string já formatada.
 

@@ -72,7 +72,7 @@ contaminar via `git add -A` exatamente como Chips concorrentes na árvore princi
    `.guia/*` esperado. Qualquer arquivo fora disso pertence a outra demanda
    filha rodando em paralelo — não o inclua; comente no resultado final.
 4. Commit no padrão do projeto (Conventional Commits + gitmoji, `<emoji>
-   <tipo>(D-NNN): <descrição pt-BR>`, `Co-Authored-By:`). Arquivo travado exige
+   <tipo>(D-NNN): <descrição imperativa>`, `Co-Authored-By:`). Arquivo travado exige
    `[unlock:<id>] motivo: <razão>` — rode o `bin/check-lock.py` do projeto contra
    os arquivos staged antes do commit final, se existir.
 5. Rode `guia:ready D-NNN --file ... --summary ... --validation ...` para aquela

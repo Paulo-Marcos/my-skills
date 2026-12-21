@@ -37,7 +37,7 @@ vazar ou afrouxar uma guarda sem aparecer como "lógica nova".
 Cada item abaixo é uma decisão do dono do projeto. Num PR, é **[BLOQUEANTE]**
 até ele confirmar:
 
-- entrada nova em lista de exceções de catraca: `EXCECOES` dos testes de tamanho de arquivo, de função e do pyright; `ignore_imports` do import-linter; `excludedFiles` do ESLint; `per-file-ignores` do ruff;
+- entrada nova em lista de exceções de catraca: as listas de exceção dos testes de tamanho de arquivo, de função e do pyright; `ignore_imports` do import-linter; `excludedFiles` do ESLint; `per-file-ignores` do ruff;
 - teto de exceção **aumentado**;
 - `# noqa`, `# type: ignore`, `eslint-disable`, `@ts-expect-error` novos sem motivo escrito;
 - regra `deny` removida ou `allow` ampliado em `.claude/settings.json`;
@@ -64,8 +64,9 @@ git diff $BASE...$HEAD | Select-String -Pattern 'iex|Invoke-Expression|DownloadS
 
 ## Credenciais e dados do operador
 
-Num app local como o gerador-cortes, os ativos são: `backend/.env`, `token.json`
-e `client_secrets.json` (OAuth do YouTube), os bancos por canal em `instance/`,
-o perfil do Chrome usado por automação (CDP) e a assinatura das CLIs de IA.
-Código novo que lê, copia, envia ou registra em log qualquer um deles precisa
-de motivo explícito no PR.
+Num app local, os ativos típicos são: o `.env`, os arquivos de token e de
+cliente OAuth (`token.json`, `client_secrets.json`), os bancos de dados locais,
+o perfil de navegador usado por automação (CDP) e a sessão das CLIs de IA
+(assinatura ou chave). Levante os do projeto no `AGENTS.md` do base e na deny
+list do agente. Código novo que lê, copia, envia ou registra em log qualquer um
+deles precisa de motivo explícito no PR.

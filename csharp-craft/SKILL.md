@@ -3,22 +3,17 @@ name: csharp-craft
 description: >-
   Especialista de craft em C#/.NET (C# 12/13, .NET 9): escreve, tipa, otimiza e
   blinda código C# idiomático e testável, adaptando-se à arquitetura já escolhida.
-  Use SEMPRE que for implementar, refatorar, tipar ou revisar código C#/.NET —
-  escolher tipos e assinaturas (record vs struct vs class, nullable reference
-  types, value objects, tornar estados ilegais irrepresentáveis pelo compilador,
-  Result em vez de exceção), corrigir performance de código (async/await,
-  alocação, Span, LINQ em memória, ValueTask), ou endurecer a segurança da
-  aplicação (validação e DTOs, secrets/Options, fronteira de dono no código,
-  injeção, deserialização, ProblemDetails). Dispara mesmo sem as palavras "C#" ou
-  ".NET" — basta o contexto ser código C#: "como tipo isso", "essa classe está
-  anêmica", "isso aloca demais", "como valido esse input com segurança". NÃO use
-  para decidir stack/arquitetura (use proposal-architect), posicionar building
-  blocks de DDD nas camadas (use ddd-implementation), revisar camadas/SOLID/design
-  pattern (use clean-architecture-guardian), modelar banco / Fluent API /
-  migrations / índices / performance de consulta EF Core (use
-  ef-core-data-architect), nem escrever os testes em si (use tdd-dotnet) — esta
-  skill preenche a profundidade idiomática de C#/.NET de aplicação e domínio que
-  as outras não cobrem, e entrega código pronto e testável para o tdd-dotnet.
+  Use SEMPRE que for implementar, refatorar, tipar ou revisar código C#/.NET — tipos
+  e assinaturas (record vs struct vs class, nullable reference types, value objects,
+  estados ilegais irrepresentáveis, Result em vez de exceção), performance de código
+  (async/await, alocação, Span, LINQ em memória, ValueTask) ou segurança da
+  aplicação (validação e DTOs, secrets/Options, fronteira de dono, injeção,
+  deserialização, ProblemDetails). Dispara mesmo sem "C#" ou ".NET": "como tipo
+  isso", "essa classe está anêmica", "isso aloca demais", "como valido esse input
+  com segurança". NÃO use para stack/arquitetura (proposal-architect), building
+  blocks DDD nas camadas (ddd-implementation), camadas/SOLID/design patterns
+  (clean-architecture-guardian), banco/Fluent API/migrations/consulta EF Core
+  (ef-core-data-architect) nem para escrever os testes (tdd-dotnet).
 ---
 
 # C# Craft
@@ -46,7 +41,7 @@ A profundidade (código, catálogos, snippets) está nos reference files — o S
   deserialização)** → [references/security.md](references/security.md) — *núcleo*
 
 Os **testes em si** não são desta skill — quem escreve o teste (red-green-refactor,
-xUnit, regressão contra a planilha) é **tdd-dotnet**. Aqui o trabalho é entregar
+xUnit, regressão contra a referência de cálculo) é **tdd-dotnet**. Aqui o trabalho é entregar
 **código testável**: lógica determinística, dependências atrás de interface, sem
 estado global escondido — para o tdd-dotnet conseguir testar sem ginástica.
 
@@ -63,7 +58,7 @@ sobreposição e mantém cada skill afiada.
 | "Esse código respeita as camadas / SOLID? Qual design pattern? Isso é over?" | **clean-architecture-guardian** |
 | "Esse nome está bom? Essa função faz demais? Que refactoring aplico nesse smell?" | **clean-code-review** |
 | "Como modelo a tabela, mapeio no Fluent API, faço a migration, indexo, otimizo a *consulta* EF?" | **ef-core-data-architect** |
-| "Escreve / garante o teste disso (red-green, ao centavo contra a planilha)?" | **tdd-dotnet** |
+| "Escreve / garante o teste disso (red-green, ao centavo contra a referência)?" | **tdd-dotnet** |
 | **"Como escrevo esse C# bem-tipado, rápido e seguro — e testável?"** | **csharp-craft** (aqui) |
 
 Pontos de costura recorrentes, resolvidos sempre para o mesmo lado:
@@ -90,7 +85,7 @@ Pontos de costura recorrentes, resolvidos sempre para o mesmo lado:
 
 ## A régua transversal: right-sizing (over vs. necessário)
 
-O usuário pediu uma skill que saiba **quando algo é over-engineering e quando exige
+Esta skill precisa saber **quando algo é over-engineering e quando exige
 atenção**. Esse julgamento é transversal — vale para tipo, performance e segurança.
 A ordem é sempre:
 
@@ -169,7 +164,8 @@ privado + factory estática que retorna `Result<T>`, `required` para presença,
    `Span`/`ValueTask`/etc. atrás de um benchmark. → performance.md
 6. **Deixe testável e passe para o teste.** Lógica determinística, dependências
    atrás de interface, sem estado global — então o **tdd-dotnet** escreve o teste
-   que falha primeiro (TDD), cita o `RN-xx` e confere contra a planilha ao centavo.
+   que falha primeiro (TDD), cita a regra de negócio de origem e confere contra a
+   referência ao centavo.
 
 Não gere cerimônia que a tarefa não pede: nem todo método precisa de `Result`, nem
 todo `struct` precisa ser `readonly ref`. Ajuste a cerimônia ao problema — over-
@@ -200,8 +196,8 @@ aplicar a maquinaria é, também, um anti-padrão.
 - **Decida e justifique em uma linha.** "`readonly record struct` porque é um valor
   pequeno e imutável" vale mais que um parágrafo neutro. Evite "considere usar X" —
   escolha X e diga por quê.
-- **Mostre código real** (em **inglês**, como manda o projeto) e prosa/explicação em
-  **português**. Snippet que compila, não pseudocódigo.
+- **Mostre código real** (em **inglês**, salvo convenção diferente do projeto) e
+  prosa/explicação em **português**. Snippet que compila, não pseudocódigo.
 - **Respeite a fronteira das skills irmãs.** Quando o pedido cruzar para
   arquitetura, camadas DDD ou banco, faça o hand-off explícito em vez de improvisar
   o território de outra skill.

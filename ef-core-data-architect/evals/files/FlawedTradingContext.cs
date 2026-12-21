@@ -1,4 +1,4 @@
-// Contexto e entidades do app de controle de investimentos (.NET 9 / EF Core / SQLite).
+// Contexto e entidades de um app de carteira de investimentos (.NET 9 / EF Core / SQLite).
 // Esse é o estado atual do código — gostaria de uma revisão crítica.
 using Microsoft.EntityFrameworkCore;
 

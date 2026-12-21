@@ -49,7 +49,7 @@ Options that matter for a Chip:
   the ready/finish reports are committed (or the engine committed them).
 - `.guia/DEMANDAS.md` — human-readable demand log; touched by ready/finish.
 - `.guia/current-task.json` — the "current" task pointer. **Always pass the
-  explicit id** to `guia:ready`/`finish` (e.g. `guia:ready D-093`) to avoid a race
+  explicit id** to `guia:ready`/`finish` (e.g. `guia:ready D-NNN`) to avoid a race
   that finalizes the wrong task.
 
 ## Lock protocol (`.guia/locks/registry.yaml`)
@@ -78,7 +78,7 @@ Before a Chip edits a file, it must check the lock registry.
 ## Commit standard (Conventional Commits + gitmoji)
 
 Every Chip commit follows the project's standard (see the target project's
-`CLAUDE.md`): `<emoji> <type>(<D-NNN>): <imperative pt-BR description>`. Canonical
+`CLAUDE.md`): `<emoji> <type>(<D-NNN>): <imperative description>`. Canonical
 types: `feat` (✨), `fix` (🐛), `refactor` (♻️), `chore` (🧹), `docs` (📝),
 `style` (🎨), `test` (✅), `perf` (⚡), `ci` (👷), `merge` (🔀). One commit per
 functionality (selective staging when the tree mixes subjects). AI-assisted

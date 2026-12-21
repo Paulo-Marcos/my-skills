@@ -4,12 +4,12 @@
     {
       "id": 0,
       "name": "architecture-scaffold",
-      "prompt": "Vou começar o frontend do meu controle de investimentos em React + TypeScript com Vite. A pasta frontend/ ainda está vazia. Como devo organizar as pastas para isso escalar bem conforme eu for adicionando features (ações, dashboard, lançamentos)? Onde fica a camada que chama a API .NET? E como eu garanto que isso não vire uma bagunça de imports com o tempo?",
+      "prompt": "Vou começar o frontend do meu app de investimentos em React + TypeScript com Vite. A pasta frontend/ ainda está vazia. Como devo organizar as pastas para isso escalar bem conforme eu for adicionando features (ações, dashboard, lançamentos)? Onde fica a camada que chama a API .NET? E como eu garanto que isso não vire uma bagunça de imports com o tempo?",
       "expected_output": "Estrutura feature-first mapeada em src/{app,pages,features,components,services,hooks,lib}; layout interno de uma feature; dependências unidirecionais + proibição de import entre features; camada de API única e tipada + hooks de query por feature; enforcement por ESLint; higiene de imports (alias, barrels); disciplina de dinheiro/entities.",
       "files": [],
       "expectations": [
         "Recomenda arquitetura feature-first (agrupar por feature/domínio, não por tipo técnico)",
-        "Usa/mapeia a estrutura do projeto src/{app,pages,features,components,services,hooks,lib}",
+        "Usa/mapeia a estrutura sugerida src/{app,pages,features,components,services,hooks,lib}",
         "Define dependências unidirecionais e proíbe import entre features (compor em pages/app)",
         "Especifica camada de API única e tipada (cliente HTTP) + requests por feature em hooks de query",
         "Propõe enforcement mecânico das fronteiras via ESLint (import/no-restricted-paths ou boundaries)",

@@ -1,6 +1,6 @@
 # Segurança da aplicação (núcleo)
 
-> Ênfase forte do projeto. Diferente de performance, **segurança não espera
+> Ênfase forte. Diferente de performance, **segurança não espera
 > benchmark**: o *baseline* abaixo entra em todo código, sempre. Só o que está
 > marcado **situacional** depende de gatilho (multiusuário, cloud, SQL cru).
 
@@ -65,7 +65,7 @@ var t = db.Trades.FromSqlInterpolated($"SELECT * FROM Trades WHERE Ticker = {tic
 
 - É o **nome da API**, não a sintaxe `$"..."`, que protege: passar uma string
   interpolada para `FromSqlRaw` constrói a string *antes* e é 100% injetável.
-- A regra do CLAUDE.md ("acesso só via LINQ, sem SQL de provider") já dá a postura
+- Uma regra de projeto como "acesso só via LINQ, sem SQL de provider" dá a postura
   mais forte. Trate qualquer SQL cru como exceção revisada. O *desenho* da consulta
   em si é **ef-core-data-architect**.
 
@@ -80,23 +80,23 @@ Fonte: [EF Core SQL Queries (MS)](https://learn.microsoft.com/en-us/ef/core/quer
 ad-hoc.
 
 ```csharp
-public sealed class BrapiOptions { public string Token { get; init; } = ""; public Uri BaseUrl { get; init; } = null!; }
+public sealed class QuotesApiOptions { public string Token { get; init; } = ""; public Uri BaseUrl { get; init; } = null!; }
 
-builder.Services.AddOptions<BrapiOptions>()
-    .Bind(builder.Configuration.GetSection("Brapi"))
-    .Validate(o => !string.IsNullOrWhiteSpace(o.Token), "Brapi token missing"); // falha no startup se faltar
+builder.Services.AddOptions<QuotesApiOptions>()
+    .Bind(builder.Configuration.GetSection("QuotesApi"))
+    .Validate(o => !string.IsNullOrWhiteSpace(o.Token), "QuotesApi token missing"); // falha no startup se faltar
 ```
 
 ```bash
 # dev — guardado no perfil do usuário, FORA do repo, então `git add .` não vaza:
 dotnet user-secrets init
-dotnet user-secrets set "Brapi:Token" "xxx"
+dotnet user-secrets set "QuotesApi:Token" "xxx"
 dotnet user-secrets set "ConnectionStrings:Default" "Data Source=app.db"
 ```
 
 - Versione `appsettings.json`/`.env.example` **só com placeholders vazios**; mantenha
-  valores reais fora via `.gitignore` (o CLAUDE.md já exige: `.env`, tokens, `*.xlsx`
-  e dados financeiros reais fora do git).
+  valores reais fora via `.gitignore` (`.env`, tokens, planilhas e dados reais de
+  usuários fora do git).
 - Env var sobrescreve arquivo, então prod não precisa de mudança de código.
   **Situacional:** na cloud, vault (Key Vault/Secrets Manager) via managed identity.
 
@@ -110,8 +110,8 @@ Fonte: [App secrets em dev (MS)](https://learn.microsoft.com/en-us/aspnet/core/s
 **Toda consulta a entidade transacional filtra pelo dono tirado da identidade
 autenticada — nunca confie só num id da rota/query.** Isto é Broken Object-Level
 Authorization (BOLA/IDOR), o risco #1 da OWASP API, e o controle mais importante do
-app indo de single → multiusuário. O CLAUDE.md D-004 ("fronteira de conta/dono em
-toda entidade transacional") *é* esta regra.
+app indo de single → multiusuário. Uma regra de projeto como "fronteira de conta/dono
+em toda entidade transacional" *é* esta regra.
 
 ```csharp
 var ownerId = User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -165,12 +165,12 @@ Fonte: [Enforce HTTPS (MS)](https://learn.microsoft.com/en-us/aspnet/core/securi
 - **Deserialização:** use **`System.Text.Json`** para todo input não confiável, sempre
   para um DTO conhecido; **nunca `BinaryFormatter`** (inseguro por design, *lança* no
   .NET 9). Não desserialize informação de tipo controlada pelo atacante.
-- **SSRF ao chamar a brapi:** a URL/host externo vem **fixo de config**, nunca montado
+- **SSRF ao chamar uma API externa:** a URL/host externo vem **fixo de config**, nunca montado
   com input do usuário; se algo for influenciado pelo usuário, allow-list de host e
   **não siga redirect automático**.
   ```csharp
   var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false });
-  http.BaseAddress = options.BaseUrl; // de BrapiOptions — fixo, não do usuário
+  http.BaseAddress = options.BaseUrl; // de QuotesApiOptions — fixo, não do usuário
   ```
 - **Erro sem vazar stack trace:** `UseExceptionHandler` + **ProblemDetails**; detalhe
   só em dev.
@@ -194,5 +194,5 @@ Fonte: [BinaryFormatter security (MS)](https://learn.microsoft.com/en-us/dotnet/
 
 Foco quando o tempo é curto: **(a)** o predicado `OwnerId` fundido em *toda* query
 EF (§4), e **(b)** DTO de request como superfície de binding, para over-posting ser
-estruturalmente impossível (§1). Ambas reforçadas pelo CLAUDE.md — segurança e
-arquitetura apontando para o mesmo lado.
+estruturalmente impossível (§1). Quando as instruções do projeto também as exigem,
+segurança e arquitetura apontam para o mesmo lado.

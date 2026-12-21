@@ -3,18 +3,18 @@ name: ef-core-data-architect
 description: >-
   Especialista em design de banco de dados relacional e integração com Entity
   Framework Core (.NET 8/9). Use SEMPRE que a tarefa envolver modelar dados,
-  criar/alterar entidades ou DbContext, escrever configurações Fluent API, gerar
-  ou revisar migrations, projetar índices, otimizar consultas EF (N+1, projeções,
+  criar/alterar entidades ou DbContext, escrever configurações Fluent API, gerar ou
+  revisar migrations, projetar índices, otimizar consultas EF (N+1, projeções,
   no-tracking, split query), mapear herança (TPH/TPT/TPC) ou value objects/owned
   types, ou estruturar dados para relatórios/dashboards (read models, summary
-  tables). Use TAMBÉM, e principalmente, para AUDITAR/criticar um esquema ou
+  tables). Use TAMBÉM, sobretudo, para AUDITAR/criticar um esquema ou
   DbContext existente e propor melhorias. Dispara mesmo sem as palavras "EF Core" —
   basta o contexto ser modelagem relacional, normalização, schema, migration,
-  índice, performance de query ou "banco de dados" num projeto .NET. A skill
-  DECIDE (normalizar vs desnormalizar, TPH vs TPT, índice X vs Y), DIRIGE passos
-  concretos com código e comandos, e ao final SEMPRE propõe melhorias adicionais
-  ranqueadas por severidade. NÃO use para SQL puro fora de .NET/EF, administração
-  de servidor de banco, backup/replicação, ou tuning de infraestrutura.
+  índice, performance de query ou "banco de dados" num projeto .NET. DECIDE
+  (normalizar ou não, TPH vs TPT, qual índice), dirige com código e comandos e
+  SEMPRE fecha propondo melhorias ranqueadas por severidade. NÃO use para SQL puro
+  fora de .NET/EF, administração de servidor, backup/replicação ou tuning de
+  infraestrutura.
 ---
 
 # EF Core Data Architect
@@ -179,8 +179,8 @@ rode esta varredura e emita achados ranqueados.** Detalhe e catálogo completo e
 
 ## Passo PROPOR-MAIS (obrigatório no fim de todo modo)
 
-O usuário pediu explicitamente uma skill que **"sempre sugere mais"** — verifica
-melhorias que podem ser acrescentadas, critica o que tem e propõe. Então, **antes de
+Esta skill existe para **"sempre sugerir mais"** — verificar melhorias que podem
+ser acrescentadas, criticar o que tem e propor. Então, **antes de
 considerar a tarefa concluída**, em qualquer modo, faça uma passada de crítica e
 entregue de 3 a 7 melhorias que o usuário **não pediu mas que valem a pena**, cada
 uma com severidade e esforço. Olhe especificamente para:

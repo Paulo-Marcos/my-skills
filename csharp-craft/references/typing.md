@@ -179,7 +179,7 @@ public readonly record struct OrderId(Guid Value);
 ```
 
 > Para muitos VOs/IDs, o gerador **[Vogen](https://github.com/SteveDunn/Vogen)** cria
-> o boilerplate (validação, igualdade, conversões) — *Assess* para este projeto:
+> o boilerplate (validação, igualdade, conversões) — *Assess* por padrão:
 > adote se a quantidade de VOs justificar; à mão é perfeitamente OK no começo.
 
 **Hand-off:** o *desenho* do VO (`Money`, `Ticker`, `Quantity`, `Percentage`) é

@@ -6,7 +6,7 @@ Como estruturar um app React que cresce sem virar bola de lama. Baseado em
 
 ## Índice
 1. Princípio central: feature-first + unidirecional
-2. Estrutura de pastas alvo (mapeada no projeto)
+2. Estrutura de pastas alvo
 3. Layout interno de uma feature
 4. Fronteiras e enforcement (ESLint)
 5. Barrels (`index.ts`): quando sim, quando não
@@ -36,11 +36,12 @@ surgir o **segundo** consumidor ("regra do três" para abstrair).
 
 ## 2. Estrutura de pastas alvo
 
-O projeto define `frontend/src/{app,pages,features,components,services,hooks,lib}`.
-Isso é essencialmente bulletproof-react já feature-first. Use assim:
+Estrutura sugerida: `src/{app,pages,features,components,services,hooks,lib}` (se o
+projeto já tem uma, mapeie-a nestes papéis). Isso é essencialmente bulletproof-react
+já feature-first. Use assim:
 
 ```
-frontend/src
+src
 ├── app/            # composição raiz: router, providers, App.tsx, estilos globais
 ├── pages/          # shells de rota finos que COMPÕEM features (sem regra de negócio)
 ├── features/       # módulos por capacidade de negócio (o coração)
@@ -55,7 +56,7 @@ Pastas a **adicionar quando crescer** (não crie vazias por antecipação):
 - `config/` — env vars validadas e exportadas de um único lugar.
 - `types/` — tipos compartilhados entre features.
 - `entities/` — modelos de domínio compartilhados por várias features (ver §7). Para
-  um app de investimentos isso é valioso: `Ticker`, `Money`, `Position`, `Asset` são
+  um app financeiro, por exemplo, isso é valioso: `Ticker`, `Money`, `Position`, `Asset` são
   conceitos que aparecem em várias features e não devem "pertencer" a uma só.
 
 **Regra de ouro do `pages/`:** páginas são fininhas — só fiação (qual feature vai onde,

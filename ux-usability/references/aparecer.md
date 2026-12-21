@@ -56,13 +56,13 @@ React (`isLoading/isError/data/vazio`) é da `react-frontend-engineer`.
 | **Sucesso** | Os dados renderizados; se houve uma ação, um feedback curto de conclusão (toast "Operação registrada"). |
 
 Erros **parciais** (parte da tela falhou, ex.: cotação) não devem derrubar a tela
-inteira: mostre o que dá e sinalize o pedaço degradado (ver projeto: cotação offline).
+inteira: mostre o que dá e sinalize o pedaço degradado (ex.: cotação offline).
 
 ## 5. Exibição financeira
 
-O coração de um app de investimentos — e onde usabilidade e acessibilidade se cruzam.
+O coração de qualquer app financeiro — e onde usabilidade e acessibilidade se cruzam.
 
-- **Ganho/perda por cor + sinal + ícone**, nunca só cor (WCAG 1.4.1; regra do projeto):
+- **Ganho/perda por cor + sinal + ícone**, nunca só cor (WCAG 1.4.1):
   `+R$ 1.234,56 ▲` em verde, `−R$ 320,00 ▼` em vermelho, com texto oculto "alta/baixa"
   para leitor de tela.
 - **Contraste**: o verde/vermelho "puro" costuma reprovar em AA (4.5:1 para texto
@@ -74,7 +74,7 @@ O coração de um app de investimentos — e onde usabilidade e acessibilidade s
 - **Percentual** com sinal e o mesmo critério de cor; deixe claro o período/base
   ("no dia", "desde a compra").
 - **Zero com motivo, não buraco**: quando um valor é legitimamente zero/indisponível,
-  diga por quê em vez de "—" ambíguo (ver projeto: valor de mercado sem cotação).
+  diga por quê em vez de "—" ambíguo (ex.: valor de mercado sem cotação).
 - **Dinheiro não é float**: o valor chega preciso do backend; o front **formata**, não
   recalcula em ponto flutuante (implementação → `react-frontend-engineer`).
 

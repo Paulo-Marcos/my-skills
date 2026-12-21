@@ -18,7 +18,7 @@ a revisão final — é da `ux-copy`; aponte-a quando o trabalho virar copywriti
 A regra de maior alavancagem em nomeação: **um conceito = um nome, em toda a app**, e
 esse nome é o que o usuário usa no mundo real (NN/g heurística #2 e #4). "Ativo" não
 pode virar "papel" numa tela e "ação" noutra — o usuário passa a duvidar se é a mesma
-coisa. Mantenha um glossário canônico (no projeto: `projeto-investimentos.md`) e nomeie
+coisa. Mantenha um glossário canônico (ver `camada-do-dominio.md`) e nomeie
 tudo a partir dele: telas, colunas, rótulos, mensagens.
 
 Sinais de problema: a mesma entidade com dois nomes; jargão técnico que o negócio nunca

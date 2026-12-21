@@ -37,20 +37,20 @@ green is an unfinished wave — surface it, never advance past it.
    predicted file of each demand, run `git log -1 --oneline -- <file>` and confirm
    the last commit touching it is *this* demand's commit (correct `D-NNN`), not a
    sibling's. This catches the shared-tree contamination where `git add -A` swept a
-   file into the wrong commit — the exact Vistoria 2 / D-194 failure. If a file
+   file into the wrong commit. If a file
    landed in the wrong commit, the wave is **not** green: the commit must be
    split/redone before advancing.
 
 ## Report the wave verdict to the developer
 
-State it plainly, in Portuguese, e.g.:
+State it plainly, in the developer's language, e.g.:
 
 ```
 Onda <w> validada ✅
-- D-093 (ready), D-094 (ready), D-095 (ready)
+- D-<a> (ready), D-<b> (ready), D-<c> (ready)
 - git status: limpo
 - worktrees integradas e removidas
-- locks: D-094 commitou com [unlock:domain-core]
+- locks: D-<b> commitou com [unlock:<id>]
 Liberar Onda <w+1>?
 ```
 
@@ -58,8 +58,8 @@ or, when not green:
 
 ```
 Onda <w> NÃO está pronta ⛔
-- D-094 ainda em desenvolvimento (Chip não concluiu)
-- git status sujo: backend/app/x.py sem commit (pertence à D-095)
+- D-<b> ainda em desenvolvimento (Chip não concluiu)
+- git status sujo: backend/app/x.py sem commit (pertence à D-<c>)
 Resolvo isto antes de seguir. Não vou liberar a próxima onda.
 ```
 

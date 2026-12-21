@@ -62,7 +62,7 @@ Toda ação irreversível (excluir lançamento, remover ativo) **confirma antes*
 
 ## 4. Ganho/perda: cor + sinal (nunca só cor)
 
-Regra do projeto e de acessibilidade: **cor não pode ser o único canal** de informação
+Regra de acessibilidade: **cor não pode ser o único canal** de informação
 (daltonismo, WCAG 1.4.1). Para valores financeiros ganho/perda:
 - Combine **cor + sinal + (idealmente) ícone/seta**: `+R$ 1.234,56 ▲` em verde,
   `−R$ 320,00 ▼` em vermelho.

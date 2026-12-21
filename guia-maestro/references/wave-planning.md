@@ -8,7 +8,7 @@ No code is edited here.
 Break the request into the smallest single-purpose units that each deserve their
 own `D-NNN`. For every demand capture:
 
-- **Title** — short, imperative, pt-BR (e.g. "Criar pasta `core` na camada Domain").
+- **Title** — short, imperative, in the developer's language (e.g. "Criar pasta `core` na camada Domain").
 - **Kind** — `feature` (new capability) / `bug` (defect) / `chore` (maintenance,
   refactor, config). Most refactors are `chore`.
 - **Predicted files** — the concrete paths it will touch. This is the key input to
@@ -38,7 +38,7 @@ split a file across waves.
 ### Overlap also happens between EPICS — check it before dispatching in parallel
 
 The same test applies one level up. Two epics/stories that touch the **same module
-or file** (the classic case: E-010 and E-011 both editing the mascot/overlay code)
+or file** (the classic case: two epics both editing the same rendering module)
 are **not** independent, even if their titles sound unrelated. Do **not** dispatch
 them as parallel Chips. Resolve it one of two ways:
 
@@ -65,9 +65,9 @@ A wave with two or more demands means two or more Chips running **at the same ti
 If they share one working tree they will contaminate each other's commits:
 `guia:finish` runs `git add -A`, so any file a sibling Chip left uncommitted is swept
 into the finishing Chip's commit — under the **wrong** `D-NNN` and **without** the
-`[unlock:]` marks the locked files required. This actually happened in Vistoria 2
-(D-194): five concurrent Chips on one tree cross-mixed `export.py` (D-200) into the
-D-215 commit and D-225 edits under `epic(E-016)`.
+`[unlock:]` marks the locked files required. This happens in practice: several
+concurrent Chips on one tree end up with one demand's file inside another demand's
+commit, and edits attributed to the wrong epic.
 
 Rule: **each concurrently-dispatched Chip gets its own isolated worktree/branch**
 (then rebase → ff-merge back), **or** the wave is dispatched **serialized** (one Chip
@@ -82,7 +82,7 @@ shared tree. A single-demand wave may use the current tree.
 
 ## Step 4 — Present the wave map and wait
 
-Show the developer this exact shape (in Portuguese), then **wait for approval**:
+Show the developer this exact shape (in their language), then **wait for approval**:
 
 ```
 # Plano de ondas — <objetivo em uma linha>
@@ -108,7 +108,7 @@ Confirma este plano? (aceitar / ajustar / cancelar)
 ## Worked example — architecture refactor
 
 Request: "adicionar pasta `core` em cada camada, criar value-objects/entities por
-aggregate (Positions, Operations), mover comuns para `common`, adicionar
+aggregate (Orders, Customers), mover comuns para `common`, adicionar
 exceções/lint/erros padronizados, separar front e back".
 
 A sensible wave map:
@@ -123,9 +123,9 @@ A sensible wave map:
     de projeto) — depende de "criar `core`".
   - `feat` Estrutura padronizada de exceções + erros de API — depende do tooling.
 - **Onda 3 (depende da Onda 2):**
-  - `refactor` Criar `valueObjects`/`entities` por aggregate (Positions) — toca
+  - `refactor` Criar `valueObjects`/`entities` por aggregate (Orders) — toca
     Domain/core; isolamento: worktree.
-  - `refactor` Idem para Operations — independente de Positions (arquivos
+  - `refactor` Idem para Customers — independente de Orders (arquivos
     distintos) → mesma onda.
   - `refactor` Mover comuns para `common/{valueObjects,...}` — pode conflitar com
     as duas acima se mexer nos mesmos arquivos → se houver overlap, vai para Onda 4.

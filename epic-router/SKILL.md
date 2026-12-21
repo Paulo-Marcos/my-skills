@@ -125,9 +125,9 @@ arquivos/entidades**. Antes de marcar qualquer par de épics como independente/p
    dependência resolve a *ordem*; worktree resolve a *árvore compartilhada*.
 3. **Afinidade temática não basta** para criar dependência; **arquivo compartilhado, sim.**
 
-> **Exemplo canônico (mascote).** Um épico "editorial" e um épico "naming" parecem camadas
-> diferentes, mas são **a mesma preocupação** (a identidade do mascote) e mexem nos **mesmos
-> arquivos**. Deveriam **virar um só épico** ou ter **dependência inter-épica declarada** —
+> **Exemplo canônico (identidade visual).** Um épico "conteúdo" e um épico "naming" parecem
+> camadas diferentes, mas são **a mesma preocupação** (a identidade visual do produto) e mexem
+> nos **mesmos arquivos**. Deveriam **virar um só épico** ou ter **dependência inter-épica declarada** —
 > jamais rodar em paralelo como preocupações independentes. Procedimento em
 > [references/agrupamento-por-camada.md](references/agrupamento-por-camada.md).
 
@@ -235,7 +235,7 @@ automaticamente.
    **registre o aviso no contexto da story** (unlock será tratado na implementação, não aqui).
 8. **Evidência sempre.** Cada story cita o achado e a fonte (`arquivo:linha`, RN/D-xxx).
 9. **Não re-tratar o já feito.** Exclua do roteiro o que sessões anteriores resolveram.
-10. **Saída em português**; identificadores e nomes de skill em inglês.
+10. **Saída na língua do usuário**; identificadores e nomes de skill em inglês.
 11. **Isolamento sob concorrência.** Épics que sobrepõem arquivos e vão em paralelo exigem
     worktree por chip ou serialização estrita; o `git add -A` do `finish` torna a árvore
     compartilhada insegura.

@@ -15,7 +15,7 @@ Com a ferramenta Grep (ripgrep), passe o padrão como regex. No terminal:
 | Execução dinâmica | `\beval\(`, `\bexec\(`, `compile\(`, `__import__\(`, `importlib\.import_module\(` |
 | Desserialização insegura | `pickle\.loads?\(`, `yaml\.load\((?!.*SafeLoader)`, `marshal\.loads`, `shelve\.open` |
 | SQL montado | `execute\(f["']`, `execute\([^)]*%`, `text\(f["']`, `\.format\(.*(SELECT|INSERT|UPDATE|DELETE)` |
-| Caminho vindo de fora | `Path\([^)]*(request|nome|name|slug|canal|arquivo)`, `os\.path\.join\([^)]*(request|nome)`, `open\([^)]*(request|nome)` |
+| Caminho vindo de fora | `Path\([^)]*(request|nome|name|slug|user|arquivo|file)`, `os\.path\.join\([^)]*(request|nome)`, `open\([^)]*(request|nome)` |
 | Arquivo compactado | `extractall\(`, `ZipFile\(`, `tarfile\.open\(` (travessia via `../` dentro do arquivo) |
 | TLS desligado | `verify=False`, `ssl\._create_unverified_context`, `CERT_NONE` |
 | Rede | `requests\.(get|post)\(`, `httpx\.`, `urllib\.request`, `socket\.` — conferir destino e timeout |

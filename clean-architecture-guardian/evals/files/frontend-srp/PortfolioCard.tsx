@@ -8,7 +8,7 @@ export function PortfolioCard({ ticker }: { ticker: string }) {
   const [pos, setPos] = useState<Position | null>(null);
 
   useEffect(() => {
-    fetch(`https://api.minhacorretora.com/positions/${ticker}`, {
+    fetch(`https://api.example.com/positions/${ticker}`, {
       headers: { Authorization: "Bearer " + appStore.getState().token },
     })
       .then((r) => r.json())

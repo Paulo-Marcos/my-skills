@@ -1,7 +1,7 @@
 # Templates de teste — frontend (Vitest + React Testing Library + user-event)
 
 Copie e adapte. Testam comportamento observável; consultam por acessibilidade;
-nunca asseram CSS. Código em inglês; copy/labels em português (como a UI).
+nunca asseram CSS. Código em inglês; copy/labels no idioma da UI (aqui, português).
 
 ## Índice
 - [1. `vitest.config.ts` (bloco de teste)](#1-vitestconfigts-bloco-de-teste)
@@ -109,7 +109,7 @@ describe('OperationForm — validação', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
-  it('rejects a future date (RN-01)', async () => {
+  it('rejects a future date (RN-xx)', async () => {
     const user = userEvent.setup();
     render(<OperationForm onSubmit={vi.fn()} />);
 

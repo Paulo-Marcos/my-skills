@@ -12,7 +12,7 @@ justifica o padrão; sem dor, a recomendação é overengineering.
 | Algoritmos intercambiáveis escolhidos em runtime; `switch` por tipo que cresce | **Strategy** | 1-2 variantes fixas que nunca mudam → `if`/lambda basta |
 | Comportamento muda conforme o estado interno (workflow/ciclo de vida) | **State** | Um booleano não vira hierarquia de classes |
 | Criar objeto sem fixar a classe concreta; escolher subtipo por entrada | **Factory Method / Abstract Factory** | Tipo único e estável → `new` é suficiente |
-| Integrar API externa/legada (ex.: brapi) atrás da sua interface | **Adapter** (porta + adaptador) | API que você controla e já encaixa → indireção inútil |
+| Integrar API externa/legada (ex.: provedor de cotações) atrás da sua interface | **Adapter** (porta + adaptador) | API que você controla e já encaixa → indireção inútil |
 | Acrescentar responsabilidade (log, cache, retry) sem explosão de subclasses | **Decorator** | Só um comportamento extra → inline ou middleware |
 | Uma mudança precisa notificar muitos dependentes (eventos, UI) | **Observer / pub-sub** | Chamada direta simples → indireção atrapalha o debug |
 | Abstrair persistência; acesso a agregados como coleção | **Repository** | Envolver um ORM que já é repositório → passthrough vazio |
