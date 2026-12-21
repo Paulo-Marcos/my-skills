@@ -55,7 +55,13 @@ function Move-ParaBackup([string]$Caminho) {
 }
 
 function Invoke-Claude([string[]]$Argumentos) {
-    $saida = & claude @Argumentos 2>&1 | Out-String
+    # No PowerShell 5.1, linha no stderr de um exe com "Stop" vira erro fatal,
+    # e o claude escreve aviso de hook no stderr mesmo dando certo: quem
+    # decide é o código de saída.
+    $anterior = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try { $saida = & claude @Argumentos 2>&1 | ForEach-Object { "$_" } | Out-String }
+    finally { $ErrorActionPreference = $anterior }
     if ($LASTEXITCODE -ne 0) { throw "claude $($Argumentos -join ' ') falhou:`n$saida" }
     return $saida
 }
