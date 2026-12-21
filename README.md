@@ -6,21 +6,24 @@ repositório.
 
 ## O modelo
 
-Uma fonte, vários agentes. Cada skill é uma pasta com um `SKILL.md`. O
-`instalar.ps1` cria, em cada pasta de skills dos agentes, uma **junction** (o
-link de pasta do Windows) por skill apontando para cá:
+Uma fonte, vários agentes. Cada skill é uma pasta com um `SKILL.md`, e o
+repositório é também um **marketplace de plugins**
+(`.claude-plugin/marketplace.json`, um plugin por skill, `source` na própria
+pasta). O Claude Code lê as skills pelo marketplace, no PC e na nuvem — uma
+estrutura só, e a versão que vale é a do GitHub:
 
 ```
-C:\DEV\my-skills\clean-code-review          ← a skill de verdade (versionada)
-~\.claude\skills\clean-code-review  ──link──┘  (Claude Code)
-~\.agents\skills\clean-code-review  ──link──┘  (Antigravity, Codex e afins)
+github.com/Paulo-Marcos/my-skills (main)
+  ├─ claude.ai → sessões na nuvem               pr-audit:pr-audit
+  └─ instalar.ps1 → Claude Code no PC           pr-audit:pr-audit
+C:\DEV\my-skills\<skill> ──junction── ~\.agents\skills\<skill>  (Antigravity, Codex e afins)
 ```
 
-Editou aqui, todos os agentes enxergam. O histórico do git mostra por que cada
-regra entrou — cada linha de skill costuma ser a cicatriz de um erro.
+O histórico do git mostra por que cada regra entrou — cada linha de skill
+costuma ser a cicatriz de um erro.
 
 Inspirado no [my-skills do Fabio Akita](https://github.com/akitaonrails/my-skills)
-(o modelo de repositório único com links; o conteúdo das skills é próprio).
+(o modelo de repositório único; o conteúdo das skills é próprio).
 
 ## O que fica fora daqui
 
@@ -35,42 +38,39 @@ Inspirado no [my-skills do Fabio Akita](https://github.com/akitaonrails/my-skill
 ## Uso
 
 ```powershell
-# instalar ou reparar os links (idempotente)
+# instalar ou atualizar no PC (idempotente): marketplace no Claude Code,
+# junctions em ~\.agents\skills
 powershell -ExecutionPolicy Bypass -File instalar.ps1
-
-# skill nova: crie a pasta com SKILL.md aqui, rode o instalar.ps1 e reinicie o agente
 ```
 
-Uma cópia antiga com o mesmo nome no destino não é apagada: vai para
-`~\.claude\skills-backup\<data>\`.
+- **Editou uma skill:** commit, `git push` e rode o `instalar.ps1` de novo; a
+  sessão nova pega a versão. Para testar antes do push, carregue a pasta numa
+  sessão só: `claude --plugin-dir C:\DEV\my-skills\<skill>`.
+- **Skill nova:** crie a pasta com `SKILL.md` e a entrada no
+  `marketplace.json`. O `pre-commit` recusa o commit quando os dois divergem.
+- Cópia antiga com o mesmo nome em `~\.agents\skills` não é apagada: vai para
+  `~\.claude\skills-backup\<data>\`.
 
-Junction, e não symlink, porque não exige administrador nem Modo de
-Desenvolvedor e funciona para qualquer pasta num disco local.
+**Cabeçalho em YAML válido.** O carregador de plugins é estrito: a
+`epic-router` tinha `(ex.: docs/...)` na descrição sem aspas, o `: ` quebra o
+YAML e ela sumia calada, enquanto a antiga junction a carregava. Valide com
+`claude plugin validate .` e o `quick_validate.py` do `pre-commit`.
 
-## Na nuvem: o marketplace
+## Na nuvem
 
-A sessão do Claude Code na nuvem não enxerga o `~\.claude\skills` do PC. Por
-isso este repositório também é um **marketplace de plugins**: o
-`.claude-plugin/marketplace.json` lista um plugin por skill, e o `source` de
-cada um é a própria pasta. Uma pasta com `SKILL.md` na raiz vale como plugin de
-uma skill só, então nada precisa mudar de lugar.
+A sessão do Claude Code na nuvem não enxerga nada do PC; ela recebe os
+plugins ativados na conta do claude.ai.
 
 - **Ligar, uma vez:** em claude.ai/customize/plugins, *Add marketplace* com
   `Paulo-Marcos/my-skills`. O repositório é privado: autorize o app do Claude
   no GitHub quando o diálogo pedir, e marque *Sync automatically*. Depois,
   ative os plugins das skills que a nuvem deve ter.
-- **Atualizar:** `git push` na `main`. A sincronização é automática, e cada
-  sessão nova pega a versão do momento em que começa.
-- **Nome:** pelo plugin, a skill aparece como `<skill>:<skill>`
-  (ex.: `pr-audit:pr-audit`).
-- **Sem cópia em dobro no PC:** o claude.ai também sincroniza os plugins para o
-  PC. Skill ativada lá e com junction aqui aparece duas vezes. Escolha uma
-  origem por skill; para editar e testar antes do push, use
-  `claude --plugin-dir C:\DEV\my-skills\<skill>`.
-- **Skill nova:** acrescente a entrada no `marketplace.json`. O `pre-commit`
-  recusa o commit quando uma pasta com `SKILL.md` está fora do manifesto, ou
-  quando o manifesto lista uma pasta que não existe. Valide com
-  `claude plugin validate .`.
+- **Atualizar:** `git push` na `main`; cada sessão nova pega a versão do
+  momento em que começa.
+- **Não chega ao PC:** medido em 20/12, o marketplace ligado no claude.ai não
+  aparece no Claude Code local; por isso o `instalar.ps1` o adiciona lá. Já os
+  ZIPs enviados em "My Uploads" chegam aos dois lados e duplicam o plugin:
+  apague-os.
 
 ## Skills de terceiros
 
